@@ -58,7 +58,7 @@ dev = dict(title="بصيرة · دعوة حسب الجهاز", icon="sicon-mobil
     T("whatsapp", "رقم واتساب (مثال 9665xxxxxxxx)", ml=False, mx=20), T("wa_message", "رسالة واتساب الجاهزة", "السلام عليكم، عندي استفسار", mx=120), T("phone", "رقم الاتصال", ml=False, mx=20),
     T("mobile_title", "عنوان الجوال", mx=60), TA("mobile_text", "نص الجوال", mx=160), T("desktop_title", "عنوان الكمبيوتر", mx=60), TA("desktop_text", "نص الكمبيوتر", mx=160),
     SW("inapp_tip", "🧠 نصيحة الخروج من متصفح سناب/تيك توك/إنستقرام للدفع الأسرع", True), TA("inapp_text", "نص النصيحة", mx=200)] + DESIGN())
-build("tw-baseera", {"ar": "بَصيرة — الصفحة التي تعرف زائرها", "en": "Baseera — The Page That Knows Its Visitor"},
+build("tw-baseera", repo="tw-baseera-the-page-that-knows-its-visitor", {"ar": "بَصيرة — الصفحة التي تعرف زائرها", "en": "Baseera — The Page That Knows Its Visitor"},
       {"ar": "6 عناصر ذكية تتكيّف مع كل زائر: واجهة تتبدل حسب مصدر الزيارة (سناب، تيك توك، قوقل...) والجهاز والوقت والموسم، شريط ترحيب ذكي، منتجات تترتب حسب سلوك الزائر، سماء حيّة تتبع الوقت وساعات العمل، رحلة الزائر (جديد/عائد/سلة/دائم)، ودعوة حسب الجهاز. تعمل فوراً بإعداد تلقائي من بيانات متجرك، بدون أي أرقام وهمية.",
        "en": "6 adaptive components: a hero that changes by traffic source, device, time and Saudi season, a smart welcome bar, a shelf ranked by each shopper's behaviour, a living sky that follows the clock and your support hours, a visitor-journey block (new/returning/cart/loyal) and a device-aware CTA. Auto-configured from your store data, never fake numbers."},
       [hero, bar, foryou, sky, life, dev])
