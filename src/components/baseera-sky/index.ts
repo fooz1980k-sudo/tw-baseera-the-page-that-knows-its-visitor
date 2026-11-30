@@ -52,10 +52,10 @@ export default class BaseeraSky extends Smart {
     const h = this.now.getHours() + this.now.getMinutes() / 60;
     const day = h >= 5.5 && h < 18.5; const prog = day ? (h - 5.5) / 13 : ((h < 5.5 ? h + 24 : h) - 18.5) / 11;
     const x = 8 + prog * 84; const y = 70 - Math.sin(prog * Math.PI) * 55;
-    const [s1, s2] = [String(c[`${dp}_top`] || SKY[dp][0]), String(c[`${dp}_bottom`] || SKY[dp][1])];
+    const own = bool(c.custom_sky, false); const [s1, s2] = own ? [String(c[`${dp}_top`] || SKY[dp][0]), String(c[`${dp}_bottom`] || SKY[dp][1])] : SKY[dp];
     const sup = this.support(); const img = String((rule && rule.image) || '');
     const time = new Intl.DateTimeFormat(en ? 'en-GB' : 'ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' }).format(this.now);
-    return this.shell(html`<div class="sky" style=${`--s1:${s1};--s2:${s2};--h:${num(c.height, 340)}px;--st:${day ? 0 : 1};${c.sky_text ? `--skyfg:${c.sky_text}` : ''}`}>
+    return this.shell(html`<div class="sky" style=${`--s1:${s1};--s2:${s2};--h:${num(c.height, 340)}px;--st:${day ? 0 : 1};${own && c.sky_text ? `--skyfg:${c.sky_text}` : ''}`}>
         <div class="stars"></div>${bool(c.show_orb, true) ? html`<div class="orb ${day ? 'sun' : 'moon'}" style=${`--x:${document.documentElement.dir === 'rtl' ? 100 - x : x}%;--y:${y}%`}></div>` : ''}
         ${img ? html`<img src=${img} alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:luminosity" />` : ''}
         ${bool(c.show_dunes, true) ? html`<div class="dunes"></div>` : ''}

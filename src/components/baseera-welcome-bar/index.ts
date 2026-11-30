@@ -55,7 +55,7 @@ export default class BaseeraWelcomeBar extends Smart {
     if (!msg) msg = L(c.fallback);
     if (!msg) return nothing;
     const coupon = String(best?.coupon || c.coupon || ''); const link = String(best?.link || c.link || ''); const linkText = L(best?.link_text) || L(c.link_text, t('تسوّق الآن', 'Shop now'));
-    const bg = String(best?.bg || c.bar_bg || ''); const fg = String(c.bar_text || '');
+    const own = bool(c.custom_bar_colors, false); const bg = own ? String(best?.bg || c.bar_bg || '') : ''; const fg = own ? String(c.bar_text || '') : '';
     const pos = opt(c.position, 'static'); const mq = bool(c.marquee, false);
     const close = () => { this.closed = true; update((m) => { m.dismissed[String(c.s_anchor || 'bar')] = Date.now(); }); };
     const body = html`${emoji ? html`<span class="em">${emoji}</span>` : ''}<span>${msg}</span>

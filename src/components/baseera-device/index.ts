@@ -23,7 +23,9 @@ export default class BaseeraDevice extends Smart {
     else if (dev !== 'desktop' && o === 'android' && and) { icon = '🤖'; title = L(c.android_title, t('تطبيقنا على أندرويد', 'Our Android app')); text = L(c.android_text, t('تجربة أسرع وتنبيهات بالعروض', 'Faster, with offer alerts')); acts.push(html`<a class="btn" href=${and}>${t('حمّل من Google Play', 'Get it on Google Play')}</a>`); }
     else if (dev !== 'desktop') { icon = '💬'; title = L(c.mobile_title, t('محتار؟ كلّمنا بضغطة', 'Need help? One tap away')); text = L(c.mobile_text, t('نرد عليك واتساب ونساعدك تختار', 'We reply on WhatsApp and help you choose'));
       if (wa) acts.push(html`<a class="btn" href=${`https://wa.me/${wa}?text=${encodeURIComponent(L(c.wa_message, t('السلام عليكم، عندي استفسار', 'Hello, I have a question')))}`}>${t('واتساب', 'WhatsApp')}</a>`);
-      if (c.phone) acts.push(html`<a class="btn ghost" href=${`tel:${c.phone}`}>${t('اتصال', 'Call')}</a>`); }
+      if (c.phone) acts.push(html`<a class="btn ghost" href=${`tel:${c.phone}`}>${t('اتصال', 'Call')}</a>`);
+      if (!acts.length) { title = t('شارك المتجر مع أحبابك', 'Share the store with friends'); text = t('أرسل الرابط بضغطة واحدة', 'Send the link in one tap'); icon = '📤';
+        acts.push(html`<a class="btn" target="_blank" rel="noopener" href=${`https://wa.me/?text=${encodeURIComponent(url)}`}>${t('شاركه واتساب', 'Share on WhatsApp')}</a>`); } }
     else { icon = '📲'; title = L(c.desktop_title, t('كمّل التسوق من جوالك', 'Continue on your phone')); text = L(c.desktop_text, t('أرسل رابط الصفحة لجوالك وكمّل من وين ما كنت', 'Send this page to your phone and continue anywhere'));
       acts.push(html`<a class="btn" target="_blank" rel="noopener" href=${`https://wa.me/?text=${encodeURIComponent(url)}`}>${t('أرسله لي واتساب', 'Send via WhatsApp')}</a>`);
       acts.push(html`<button class="btn ghost" @click=${() => { navigator.clipboard?.writeText(url); this.copied = true; }}>${this.copied ? t('تم النسخ ✓', 'Copied ✓') : t('انسخ الرابط', 'Copy link')}</button>`); }

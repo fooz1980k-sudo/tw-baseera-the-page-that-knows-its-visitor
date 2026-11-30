@@ -116,12 +116,11 @@ export default class BaseeraHero extends Smart {
     const btn2 = L(v.button2) || L(c.button2); const link2 = String(v.link2 || c.link2 || '');
     const coupon = String(v.coupon || c.coupon || '');
     const lay = opt(c.layout, 'overlay'); const shown = this.typed >= ti.length ? ti : ti.slice(0, this.typed);
-    const acc = String(v.accent || '');
     return this.shell(html`
       ${this.hints([!list(c.variants).length && t('لم تضف نسخاً مخصصة بعد؛ العنصر يعمل الآن بنصوص ذكية تلقائية لكل مصدر وموسم. أضف «نسخة» لتتحكم بها.', 'No variants yet: smart built-in copy is used for each source and season.'),
         !c.image && t('لا توجد صورة؛ نستخدم صورة أول منتج من متجرك تلقائياً.', 'No image set: the first store product image is used.'),
         t('جرّب الآن: أضف ?utm_source=snapchat أو ?tw_date=2027-02-10 لرابط المعاينة.', 'Try ?utm_source=snapchat or ?tw_date=2027-02-10 on the preview URL.')])}
-      <div class="hero" style=${`--h:${num(c.height, 78)}vh;--ov2:${num(c.overlay, 50) / 100};--ts2:${num(c.headline_size, 60)}px;${acc ? `--a:${acc};` : ''}`}>
+      <div class="hero" style=${`--h:${num(c.height, 78)}vh;--ov2:${num(c.overlay, 50) / 100};--ts2:${num(c.headline_size, 60)}px;`}>
         ${img ? html`<div class="media"><img src=${img} alt="" fetchpriority="high" /></div>` : ''}
         <div class="txt">
           ${eb ? html`<span class="eb">${eb}</span>` : ''}

@@ -1,12 +1,12 @@
-import { LitElement as vt, nothing as Q, html as f, css as ct } from "lit";
-import { property as kt, state as G } from "lit/decorators.js";
-const k = () => window.salla ?? window.Salla, P = async () => {
+import { LitElement as wt, nothing as V, html as f, css as st } from "lit";
+import { property as vt, state as G } from "lit/decorators.js";
+const k = () => window.salla ?? window.Salla, O = async () => {
   var t, e;
   try {
     await ((e = (t = k()) == null ? void 0 : t.onReady) == null ? void 0 : e.call(t));
   } catch {
   }
-}, lt = () => {
+}, ct = () => {
   var t, e, a, i, r;
   try {
     const n = ((e = (t = k()) == null ? void 0 : t.lang) == null ? void 0 : e.locale) ?? ((r = (i = (a = k()) == null ? void 0 : a.config) == null ? void 0 : i.get) == null ? void 0 : r.call(i, "user.language_code"));
@@ -14,7 +14,7 @@ const k = () => window.salla ?? window.Salla, P = async () => {
   } catch {
   }
   return (document.documentElement.lang || "ar").slice(0, 2);
-}, dt = () => lt() === "en", v = (t, e) => dt() ? e : t, ut = (t) => {
+}, lt = () => ct() === "en", v = (t, e) => lt() ? e : t, dt = (t) => {
   var e, a, i;
   try {
     return (i = (a = (e = k()) == null ? void 0 : e.config) == null ? void 0 : a.get) == null ? void 0 : i.call(a, t);
@@ -34,7 +34,7 @@ const k = () => window.salla ?? window.Salla, P = async () => {
   }
   if (typeof t == "number" || typeof t == "boolean") return String(t);
   if (typeof t == "object") {
-    const a = t, i = a[lt()] ?? a.ar ?? a.en ?? Object.values(a).find((r) => typeof r == "string" && r);
+    const a = t, i = a[ct()] ?? a.ar ?? a.en ?? Object.values(a).find((r) => typeof r == "string" && r);
     return typeof i == "string" && i.trim() ? i : e;
   }
   return e;
@@ -44,16 +44,16 @@ const k = () => window.salla ?? window.Salla, P = async () => {
 }, b = (t, e = 0) => {
   const a = Number(t);
   return t === "" || t == null || !Number.isFinite(a) ? e : a;
-}, h = (t, e = !1) => t == null || t === "" ? e : t === !0 || t === "true" || t === 1 || t === "1", Z = (t) => Array.isArray(t) ? t : [], $ = (t) => {
+}, g = (t, e = !1) => t == null || t === "" ? e : t === !0 || t === "true" || t === 1 || t === "1", Q = (t) => Array.isArray(t) ? t : [], $ = (t) => {
   const e = typeof t == "object" && t ? t.amount : t, a = Number(e);
   return Number.isFinite(a) ? a : 0;
-}, _t = (t) => {
+}, kt = (t) => {
   if (!t) return null;
   const e = typeof t == "number" ? t < 1e12 ? t * 1e3 : t : Date.parse(String(t).replace(" ", "T"));
   return Number.isFinite(e) && e > Date.now() ? e : null;
 };
-function ft(t) {
-  var s, o, l, u, d, p, y, g, C;
+function ut(t) {
+  var s, o, l, u, d, h, y, p, C;
   const e = $(t == null ? void 0 : t.sale_price), a = $((t == null ? void 0 : t.regular_price) ?? (t == null ? void 0 : t.price)), i = e && e < a ? e : $(t == null ? void 0 : t.price) || a, r = Math.max($(t == null ? void 0 : t.regular_price), $(t == null ? void 0 : t.price), i), n = (Array.isArray(t == null ? void 0 : t.images) ? t.images : []).map((F) => String((F == null ? void 0 : F.url) ?? F ?? "")).filter(Boolean), c = (t == null ? void 0 : t.sold_quantity) ?? (t == null ? void 0 : t.sold);
   return {
     id: Number(t == null ? void 0 : t.id),
@@ -69,35 +69,35 @@ function ft(t) {
     qty: (t == null ? void 0 : t.quantity) == null || t != null && t.unlimited_quantity ? null : $(t == null ? void 0 : t.quantity),
     available: (t == null ? void 0 : t.is_available) !== !1 && (t == null ? void 0 : t.status) !== "out" && !((t == null ? void 0 : t.quantity) === 0 && !(t != null && t.unlimited_quantity)),
     sold: c == null || c === "" || !Number.isFinite(Number(c)) ? null : Number(c),
-    endsAt: _t((t == null ? void 0 : t.discount_ends) ?? (t == null ? void 0 : t.sale_end) ?? (t == null ? void 0 : t.discount_end)),
-    category: String(((d = t == null ? void 0 : t.category) == null ? void 0 : d.name) ?? ((y = (p = t == null ? void 0 : t.categories) == null ? void 0 : p[0]) == null ? void 0 : y.name) ?? ""),
-    brand: String(((g = t == null ? void 0 : t.brand) == null ? void 0 : g.name) ?? ""),
+    endsAt: kt((t == null ? void 0 : t.discount_ends) ?? (t == null ? void 0 : t.sale_end) ?? (t == null ? void 0 : t.discount_end)),
+    category: String(((d = t == null ? void 0 : t.category) == null ? void 0 : d.name) ?? ((y = (h = t == null ? void 0 : t.categories) == null ? void 0 : h[0]) == null ? void 0 : y.name) ?? ""),
+    brand: String(((p = t == null ? void 0 : t.brand) == null ? void 0 : p.name) ?? ""),
     promo: String(((C = t == null ? void 0 : t.promotion) == null ? void 0 : C.title) ?? (t == null ? void 0 : t.promotion_title) ?? "")
   };
 }
-const $t = (t) => (Array.isArray(t) ? t : []).map((e) => Number(typeof e == "object" && e ? e.value : e)).filter((e) => Number.isFinite(e) && e > 0), j = /* @__PURE__ */ new Map();
-async function At(t) {
+const _t = (t) => (Array.isArray(t) ? t : []).map((e) => Number(typeof e == "object" && e ? e.value : e)).filter((e) => Number.isFinite(e) && e > 0), D = /* @__PURE__ */ new Map();
+async function $t(t) {
   var i, r, n;
   const e = (i = k()) == null ? void 0 : i.product;
   if (!e) return null;
   const a = e.getDetails ? e.getDetails.bind(e) : (n = (r = e.api) == null ? void 0 : r.getDetails) == null ? void 0 : n.bind(e.api);
   if (!a) return null;
   try {
-    const c = await a(t, ["images", "sold_quantity", "category"]), s = ft((c == null ? void 0 : c.data) ?? c);
+    const c = await a(t, ["images", "sold_quantity", "category"]), s = ut((c == null ? void 0 : c.data) ?? c);
     return s.name ? s : null;
   } catch {
     return null;
   }
 }
-async function Ct(t) {
-  await P();
+async function At(t) {
+  await O();
   const e = "ids:" + t.join(",");
-  return j.has(e) || j.set(e, Promise.all(t.map(At)).then((a) => a.filter((i) => !!i))), j.get(e);
+  return D.has(e) || D.set(e, Promise.all(t.map($t)).then((a) => a.filter((i) => !!i))), D.get(e);
 }
-async function tt(t, e = [], a = 12) {
-  await P();
+async function Z(t, e = [], a = 12) {
+  await O();
   const i = `src:${t}:${e.join(",")}:${a}`;
-  return j.has(i) || j.set(i, (async () => {
+  return D.has(i) || D.set(i, (async () => {
     var c, s, o, l;
     const r = (c = k()) == null ? void 0 : c.product, n = r != null && r.fetch ? r.fetch.bind(r) : (o = (s = r == null ? void 0 : r.api) == null ? void 0 : s.fetch) == null ? void 0 : o.bind(r.api);
     if (!n) return [];
@@ -105,17 +105,17 @@ async function tt(t, e = [], a = 12) {
       const u = { source: t, per_page: a };
       e.length && (u.source_value = e);
       const d = await n(u);
-      return (Array.isArray(d == null ? void 0 : d.data) ? d.data : Array.isArray(d) ? d : ((l = d == null ? void 0 : d.data) == null ? void 0 : l.products) ?? []).map(ft).filter((y) => y.name).slice(0, a);
+      return (Array.isArray(d == null ? void 0 : d.data) ? d.data : Array.isArray(d) ? d : ((l = d == null ? void 0 : d.data) == null ? void 0 : l.products) ?? []).map(ut).filter((y) => y.name).slice(0, a);
     } catch {
       return [];
     }
-  })()), j.get(i);
+  })()), D.get(i);
 }
-async function et(t, e = "best_selling", a = 12) {
-  const i = $t(t);
-  if (i.length) return { items: (await Ct(i)).slice(0, a), auto: !1 };
-  let r = await tt(e, [], a);
-  return !r.length && e !== "latest" && (r = await tt("latest", [], a)), { items: r, auto: !0 };
+async function tt(t, e = "best_selling", a = 12) {
+  const i = _t(t);
+  if (i.length) return { items: (await At(i)).slice(0, a), auto: !1 };
+  let r = await Z(e, [], a);
+  return !r.length && e !== "latest" && (r = await Z("latest", [], a)), { items: r, auto: !0 };
 }
 const W = (t) => {
   var e, a;
@@ -126,16 +126,16 @@ const W = (t) => {
   }
   return `${Math.round(t * 100) / 100} ${v("ر.س", "SAR")}`;
 };
-async function St(t, e = 1, a) {
+async function Ct(t, e = 1, a) {
   var i, r, n;
-  await P();
+  await O();
   try {
     return await ((n = (r = (i = k()) == null ? void 0 : i.cart) == null ? void 0 : r.addItem) == null ? void 0 : n.call(r, a ? { id: t, quantity: e, notes: a } : { id: t, quantity: e })), !0;
   } catch {
     return !1;
   }
 }
-function Dt(t, e = !0) {
+function St(t, e = !0) {
   var a, i, r;
   try {
     (r = e ? (a = k()) == null ? void 0 : a.success : (i = k()) == null ? void 0 : i.error) == null || r(t);
@@ -144,78 +144,78 @@ function Dt(t, e = !0) {
 }
 async function jt() {
   var t, e, a, i, r, n, c, s;
-  await P();
+  await O();
   try {
     const o = await ((c = ((e = (t = k()) == null ? void 0 : t.cart) == null ? void 0 : e.details) ?? ((r = (i = (a = k()) == null ? void 0 : a.cart) == null ? void 0 : i.api) == null ? void 0 : r.details)) == null ? void 0 : c.call((n = k()) == null ? void 0 : n.cart, null)), l = ((s = o == null ? void 0 : o.data) == null ? void 0 : s.cart) ?? (o == null ? void 0 : o.data) ?? o;
     if (!l) return null;
     const u = Array.isArray(l.items) ? l.items : [];
-    return { total: $(l.sub_total ?? l.total), count: u.reduce((d, p) => d + $(p.quantity || 1), 0), ids: u.map((d) => Number(d.product_id ?? d.id)) };
+    return { total: $(l.sub_total ?? l.total), count: u.reduce((d, h) => d + $(h.quantity || 1), 0), ids: u.map((d) => Number(d.product_id ?? d.id)) };
   } catch {
     return null;
   }
 }
-const Ft = (t, e) => {
+const Dt = (t, e) => {
   var a, i, r;
   try {
     (r = (i = (a = k()) == null ? void 0 : a.event) == null ? void 0 : i.on) == null || r.call(i, t, e);
   } catch {
   }
-}, at = () => String(ut("store.name") ?? ""), Nt = () => String(ut("user.first_name") ?? "").trim(), R = "tw_smart_mem_v1", rt = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
-function D() {
+}, et = () => String(dt("store.name") ?? ""), Ft = () => String(dt("user.first_name") ?? "").trim(), R = "tw_smart_mem_v1", at = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
+function j() {
   try {
-    return { ...rt(), ...JSON.parse(localStorage.getItem(R) || "{}") };
+    return { ...at(), ...JSON.parse(localStorage.getItem(R) || "{}") };
   } catch {
-    return rt();
+    return at();
   }
 }
-function zt(t) {
+function Nt(t) {
   try {
     localStorage.setItem(R, JSON.stringify(t));
   } catch {
   }
 }
-function M(t) {
-  const e = D();
-  return t(e), zt(e), e;
+function P(t) {
+  const e = j();
+  return t(e), Nt(e), e;
 }
-function Et() {
+function zt() {
   let t = !1;
   try {
     t = !sessionStorage.getItem(R), sessionStorage.setItem(R, "1");
   } catch {
   }
-  return t ? M((e) => {
+  return t ? P((e) => {
     e.visits += 1, e.last = Date.now();
-  }) : D();
+  }) : j();
 }
-const L = (t, e = 1) => M((a) => {
+const L = (t, e = 1) => P((a) => {
   a.seen[t.id] = (a.seen[t.id] || 0) + e, a.prices = [...a.prices.slice(-29), t.price], t.category && (a.tags[t.category] = (a.tags[t.category] || 0) + e);
 });
-function It() {
-  const t = [...D().prices].sort((e, a) => e - a);
+function Et() {
+  const t = [...j().prices].sort((e, a) => e - a);
   return t.length >= 3 ? t[Math.floor(t.length / 2)] : 0;
 }
-function Tt(t, e = D()) {
+function It(t, e = j()) {
   let a = (e.seen[t.id] || 0) * 2 + (e.carted.includes(t.id) ? 4 : 0) + (t.category && e.tags[t.category] || 0);
-  const i = It();
+  const i = Et();
   return i && (a += Math.max(0, 2 - Math.abs(t.price - i) / i * 2)), a;
 }
-const Rt = (t, e = !0) => {
+const Tt = (t, e = !0) => {
   if (!e) return t;
-  const a = D();
-  return t.map((i, r) => ({ p: i, i: r, s: Tt(i, a) })).sort((i, r) => r.s - i.s || i.i - r.i).map((i) => i.p);
+  const a = j();
+  return t.map((i, r) => ({ p: i, i: r, s: It(i, a) })).sort((i, r) => r.s - i.s || i.i - r.i).map((i) => i.p);
 };
-let it = !1;
-function Gt() {
-  it || (it = !0, Ft("cart::item.added", (t) => {
+let rt = !1;
+function Rt() {
+  rt || (rt = !0, Dt("cart::item.added", (t) => {
     var a;
     const e = Number(((a = t == null ? void 0 : t.data) == null ? void 0 : a.product_id) ?? 0);
-    e && M((i) => {
+    e && P((i) => {
       i.carted.includes(e) || (i.carted = [...i.carted.slice(-40), e]);
     });
   }));
 }
-const Pt = [
+const Gt = [
   [/snap/, "snapchat"],
   [/tiktok/, "tiktok"],
   [/insta/, "instagram"],
@@ -226,7 +226,7 @@ const Pt = [
   [/(youtube|youtu\.be)/, "youtube"],
   [/(mail|newsletter|klaviyo)/, "email"]
 ];
-function Mt() {
+function Ot() {
   const t = new URLSearchParams(location.search);
   let e = (t.get("utm_source") || t.get("source") || t.get("ref") || "").toLowerCase();
   e || (t.get("ScCid") || t.get("sccid") ? e = "snapchat" : t.get("ttclid") ? e = "tiktok" : t.get("gclid") ? e = "google" : t.get("fbclid") ? e = "facebook" : t.get("twclid") && (e = "x"));
@@ -237,55 +237,55 @@ function Mt() {
       r !== location.hostname && (e = r);
     } catch {
     }
-  const i = Pt.find(([r]) => r.test(e));
+  const i = Gt.find(([r]) => r.test(e));
   return { src: e ? i ? i[1] : "other" : "direct", raw: e, campaign: (t.get("utm_campaign") || "").toLowerCase() };
 }
-function Ot(t = 7) {
-  const e = Mt(), a = D(), i = Date.now() - (a.last || 0) > t * 864e5;
-  e.src !== "direct" && M((n) => {
+function Pt(t = 7) {
+  const e = Ot(), a = j(), i = Date.now() - (a.last || 0) > t * 864e5;
+  e.src !== "direct" && P((n) => {
     n.srcLast = e.src, (!n.srcFirst || i) && (n.srcFirst = e.src);
   });
   const r = t > 0 && !i ? a.srcLast : "";
   return { ...e, src: e.src !== "direct" ? e.src : r || "direct", first: a.srcFirst || e.src };
 }
-const pt = () => {
+const ft = () => {
   const t = innerWidth, e = navigator.userAgent;
   return /iPad|Tablet/i.test(e) || t >= 700 && t < 1024 && "ontouchstart" in window ? "tablet" : /Mobi|Android|iPhone/i.test(e) || t < 700 ? "mobile" : "desktop";
-}, Bt = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "other", Lt = (t = /* @__PURE__ */ new Date()) => {
+}, Mt = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "other", Bt = (t = /* @__PURE__ */ new Date()) => {
   const e = t.getHours();
   return e >= 5 && e < 11 ? "morning" : e >= 11 && e < 15 ? "noon" : e >= 15 && e < 19 ? "evening" : e >= 19 ? "night" : "late";
-}, Wt = (t = 4) => {
-  const e = D().visits;
+}, Lt = (t = 4) => {
+  const e = j().visits;
   return e <= 1 ? "new" : e >= t ? "loyal" : "returning";
-}, qt = () => {
+}, Wt = () => {
   try {
     return window.top !== window.self || /[?&](preview|edit_mode|theme_preview)=/.test(location.search);
   } catch {
     return !0;
   }
-}, Yt = () => {
+}, qt = () => {
   const t = new URLSearchParams(location.search).get("tw_date"), e = t ? /* @__PURE__ */ new Date(t + "T12:00:00") : null;
   return e && !isNaN(+e) ? e : /* @__PURE__ */ new Date();
 };
-var Ht = Object.defineProperty, Ut = (t, e, a, i) => {
+var Yt = Object.defineProperty, Ht = (t, e, a, i) => {
   for (var r = void 0, n = t.length - 1, c; n >= 0; n--)
     (c = t[n]) && (r = c(e, a, r) || r);
-  return r && Ht(e, a, r), r;
+  return r && Yt(e, a, r), r;
 };
-const Jt = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, nt = /* @__PURE__ */ new Set();
-function Kt(t) {
-  const e = Jt[t];
-  if (!e || nt.has(e)) return e;
-  nt.add(e);
+const Ut = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, it = /* @__PURE__ */ new Set();
+function Jt(t) {
+  const e = Ut[t];
+  if (!e || it.has(e)) return e;
+  it.add(e);
   const a = document.createElement("link");
   return a.rel = "stylesheet", a.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(e)}:wght@400;500;700;800&display=swap`, document.head.appendChild(a), e;
 }
-const Xt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, Vt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], q = class q extends vt {
+const Kt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, Xt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], q = class q extends wt {
   get c() {
     return this.config ?? {};
   }
   connectedCallback() {
-    super.connectedCallback(), Gt(), Et();
+    super.connectedCallback(), Rt(), zt();
   }
   firstUpdated() {
     if (!("IntersectionObserver" in window)) {
@@ -301,19 +301,17 @@ const Xt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     var e;
     super.disconnectedCallback(), (e = this.io) == null || e.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const e = this.c, a = Date.now(), i = Date.parse(String(e.s_from || "")), r = Date.parse(String(e.s_to || ""));
-    if (Number.isFinite(i) && a < i || Number.isFinite(r) && a > r) return !0;
-    const n = pt();
-    return !!(h(e.s_hide_mobile) && n === "mobile" || h(e.s_hide_desktop) && n !== "mobile");
+    const e = this.c, a = ft();
+    return !!(g(e.s_hide_mobile) && a === "mobile" || g(e.s_hide_desktop) && a !== "mobile");
   }
   vars(e = "") {
     const a = this.c, i = [], r = (c, s) => {
       s !== "" && s != null && i.push(`${c}:${s}`);
     };
-    r("--a", a.s_accent || ""), r("--a2", a.s_accent2 || ""), r("--bgc", a.s_bg || ""), r("--fgc", a.s_text || ""), r("--cardc", a.s_card || ""), r("--r", `${b(a.s_radius, 22)}px`), r("--gap", `${b(a.s_gap, 18)}px`), r("--ts", `${b(a.s_title_size, 38)}px`), r("--fs", `${b(a.s_text_size, 16)}px`), r("--pt", `${b(a.s_pad_top, 56)}px`), r("--pb", `${b(a.s_pad_bottom, 56)}px`), r("--maxw", Xt[m(a.s_width, "normal")] ?? "1240px"), r("--sh", Vt[Math.max(0, Math.min(5, b(a.s_shadow, 2)))]), r("--ms", `${b(a.s_anim_ms, 700)}ms`), r("--ov", String(b(a.s_overlay, 45) / 100)), a.s_bg_image && r("--bgimg", `url("${String(a.s_bg_image)}")`);
-    const n = Kt(m(a.s_font, "inherit"));
+    g(a.s_custom_colors) && (r("--a", a.s_accent || ""), r("--a2", a.s_accent2 || ""), r("--bgc", a.s_bg || ""), r("--fgc", a.s_text || ""), r("--cardc", a.s_card || "")), r("--r", `${b(a.s_radius, 22)}px`), r("--gap", `${b(a.s_gap, 18)}px`), r("--ts", `${b(a.s_title_size, 38)}px`), r("--fs", `${b(a.s_text_size, 16)}px`), r("--pt", `${b(a.s_pad_top, 56)}px`), r("--pb", `${b(a.s_pad_bottom, 56)}px`), r("--maxw", Kt[m(a.s_width, "normal")] ?? "1240px"), r("--sh", Xt[Math.max(0, Math.min(5, b(a.s_shadow, 2)))]), r("--ms", `${b(a.s_anim_ms, 700)}ms`), r("--ov", String(b(a.s_overlay, 45) / 100)), a.s_bg_image && r("--bgimg", `url("${String(a.s_bg_image)}")`);
+    const n = Jt(m(a.s_font, "inherit"));
     return n && r("font-family", `'${n}', inherit`), i.join(";") + (e ? ";" + e : "");
   }
   cls() {
@@ -325,23 +323,23 @@ const Xt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       `an-${m(e.s_anim, "rise")}`,
       `pt-${m(e.s_pattern, "none")}`,
       `bs-${m(e.s_btn_style, "pill")}`,
-      h(e.s_border) ? "bordered" : "",
-      h(e.s_stagger, !0) ? "stagger" : "",
+      g(e.s_border) ? "bordered" : "",
+      g(e.s_stagger, !0) ? "stagger" : "",
       e.s_bg_image ? "has-img" : ""
     ].join(" ");
   }
   /** Section shell with the optional eyebrow, title and subtitle the merchant set (defaults are smart, in both languages). */
   shell(e, a = {}, i = "", r = "", n = !0) {
-    if (this.hiddenNow()) return Q;
-    const c = this.c, s = w(c.eyebrow, a.eyebrow ?? ""), o = w(c.title, a.title ?? ""), l = w(c.subtitle, a.sub ?? ""), u = n && h(c.s_show_head, !0) && (s || o || l);
-    return f`<section class="${this.cls()} ${i}" style=${this.vars(r)} id=${String(c.s_anchor || "") || Q}>
+    if (this.hiddenNow()) return V;
+    const c = this.c, s = w(c.eyebrow, a.eyebrow ?? ""), o = w(c.title, a.title ?? ""), l = w(c.subtitle, a.sub ?? ""), u = n && g(c.s_show_head, !0) && (s || o || l);
+    return f`<section class="${this.cls()} ${i}" style=${this.vars(r)} id=${String(c.s_anchor || "") || V}>
       <div class="wrap">${u ? f`<header class="head">${s ? f`<span class="eyebrow">${s}</span>` : ""}${o ? f`<h2 class="title">${o}</h2>` : ""}${l ? f`<p class="sub">${l}</p>` : ""}</header>` : ""}
       ${e}</div></section>`;
   }
   /** Setup hints for the merchant, shown only inside Salla's theme editor preview, never to shoppers. */
   hints(e) {
     const a = e.filter(Boolean);
-    return !a.length || !qt() || !h(this.c.s_hints, !0) ? "" : f`<aside class="hints" role="note"><b>💡 ${v("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${a.map((i) => f`<li>${i}</li>`)}</ul></aside>`;
+    return !a.length || !Wt() || !g(this.c.s_hints, !0) ? "" : f`<aside class="hints" role="note"><b>💡 ${v("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${a.map((i) => f`<li>${i}</li>`)}</ul></aside>`;
   }
   card(e, a = {}) {
     var i;
@@ -355,10 +353,10 @@ const Xt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       </div></article>`;
   }
   async add(e, a = 1, i) {
-    L(e, 3), await St(e.id, a, i) ? Dt(v("تمت الإضافة للسلة", "Added to cart")) : location.href = e.url;
+    L(e, 3), await Ct(e.id, a, i) ? St(v("تمت الإضافة للسلة", "Added to cart")) : location.href = e.url;
   }
 };
-q.base = ct`
+q.base = st`
   :host { display: block; font-family: inherit; direction: inherit;
     --A: var(--a, var(--color-primary, #b88a44)); --A2: var(--a2, color-mix(in srgb, var(--A) 55%, #000)); --BG: var(--bgc, transparent); --FG: var(--fgc, inherit); --CARD: var(--cardc, #fff); --LINE: color-mix(in srgb, currentColor 14%, transparent); }
   :host([hidden]) { display: none; }
@@ -374,6 +372,8 @@ q.base = ct`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -429,8 +429,8 @@ q.base = ct`
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } :host .sec .wrap > * { opacity: 1 !important; transform: none !important; filter: none !important; } }
   `;
 let z = q;
-Ut([
-  kt({ type: Object })
+Ht([
+  vt({ type: Object })
 ], z.prototype, "config");
 const N = {
   ramadan: { ar: "رمضان", en: "Ramadan", emoji: "🌙", pal: ["#0f2a3f", "#d9b25f", "#f7efd9"], pri: 9 },
@@ -449,46 +449,46 @@ const N = {
   summer: { ar: "الصيف", en: "Summer", emoji: "☀️", pal: ["#0f4c5c", "#ffb703", "#fff8e6"], pri: 1 },
   winter: { ar: "الشتاء", en: "Winter", emoji: "❄️", pal: ["#1b263b", "#9ad1ff", "#eef6ff"], pri: 1 }
 }, E = 864e5, _ = (t, e, a) => new Date(t, e - 1, a, 0, 0, 0), A = (t, e) => new Date(t.getFullYear(), t.getMonth(), t.getDate() + e);
-let ot = null;
-function Qt(t) {
+let nt = null;
+function Vt(t) {
   try {
-    ot ?? (ot = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" }));
-    const e = Object.fromEntries(ot.formatToParts(t).map((a) => [a.type, a.value]));
+    nt ?? (nt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" }));
+    const e = Object.fromEntries(nt.formatToParts(t).map((a) => [a.type, a.value]));
     return { y: parseInt(e.year), m: parseInt(e.month), d: parseInt(e.day) };
   } catch {
     return { y: 0, m: 0, d: 0 };
   }
 }
-function Zt(t, e, a, i) {
+function Qt(t, e, a, i) {
   const r = [];
   for (let n = 0; n <= i; n++) {
-    const c = A(a, n), s = Qt(c);
+    const c = A(a, n), s = Vt(c);
     s.m === t && s.d === e && (r.push(c), n += 300);
   }
   return r;
 }
-function te(t) {
+function Zt(t) {
   const e = _(t, 11, 30);
   for (; e.getDay() !== 5; ) e.setDate(e.getDate() - 1);
   return e;
 }
-function ee(t, e, a = 27, i = "before") {
+function te(t, e, a = 27, i = "before") {
   const r = _(t, e, Math.min(a, new Date(t, e, 0).getDate()));
   if (i !== "none") for (; r.getDay() === 5 || r.getDay() === 6; ) r.setDate(r.getDate() + (i === "before" ? -1 : 1));
   return r;
 }
-function ae(t, e = {}) {
-  const a = A(t, -40), i = 440, r = [], n = (o, l, u, d) => Zt(l, u, a, i).forEach((p) => r.push({ id: o, start: p, end: A(p, d) }));
+function ee(t, e = {}) {
+  const a = A(t, -40), i = 440, r = [], n = (o, l, u, d) => Qt(l, u, a, i).forEach((h) => r.push({ id: o, start: h, end: A(h, d) }));
   n("ramadan", 9, 1, 29), n("eid_fitr", 10, 1, 3), n("hajj", 12, 1, 7), n("arafah", 12, 9, 0), n("eid_adha", 12, 10, 3), n("hijri_new_year", 1, 1, 0);
   for (const o of [t.getFullYear() - 1, t.getFullYear(), t.getFullYear() + 1]) {
     r.push({ id: "founding", start: _(o, 2, 22), end: _(o, 2, 22) }), r.push({ id: "national", start: _(o, 9, 23), end: _(o, 9, 23) }), r.push({ id: "mothers", start: _(o, 3, 21), end: _(o, 3, 21) });
-    const l = te(o);
+    const l = Zt(o);
     r.push({ id: "white_friday", start: A(l, -(e.whiteFridayDays ?? 7)), end: A(l, 3) }), r.push({ id: "summer", start: _(o, 6, 15), end: _(o, 8, 31) }), r.push({ id: "winter", start: _(o, 12, 1), end: _(o + 1, 2, 28) });
     for (let u = 1; u <= 12; u++) {
-      const d = ee(o, u, e.payDay ?? 27, e.payShift ?? "before");
+      const d = te(o, u, e.payDay ?? 27, e.payShift ?? "before");
       r.push({ id: "payday", start: d, end: A(d, 3) });
-      const p = _(o, u, 10);
-      r.push({ id: "citizen", start: p, end: A(p, 1) });
+      const h = _(o, u, 10);
+      r.push({ id: "citizen", start: h, end: A(h, 1) });
     }
   }
   if (e.school) {
@@ -502,22 +502,22 @@ function ae(t, e = {}) {
   const c = +a, s = +a + i * E;
   return r.filter((o) => +o.end >= c && +o.start <= s).sort((o, l) => +o.start - +l.start);
 }
-const st = (t) => +t + E - 1;
-function re(t, e, a = {}) {
-  const i = ae(t, a).filter((s) => !0), r = +t, n = i.filter((s) => r >= +s.start && r <= st(s.end)).sort((s, o) => N[o.id].pri - N[s.id].pri), c = i.filter((s) => +s.start > r);
+const ot = (t) => +t + E - 1;
+function ae(t, e, a = {}) {
+  const i = ee(t, a).filter((s) => !0), r = +t, n = i.filter((s) => r >= +s.start && r <= ot(s.end)).sort((s, o) => N[o.id].pri - N[s.id].pri), c = i.filter((s) => +s.start > r);
   return {
     active: n,
     next: c,
-    phase: (s) => r < +s.start ? "soon" : st(s.end) - r < 2 * E && +s.end > +s.start ? "last" : "on",
+    phase: (s) => r < +s.start ? "soon" : ot(s.end) - r < 2 * E && +s.end > +s.start ? "last" : "on",
     dayOf: (s) => Math.floor((r - +s.start) / E) + 1
   };
 }
-var ie = Object.defineProperty, O = (t, e, a, i) => {
+var re = Object.defineProperty, M = (t, e, a, i) => {
   for (var r = void 0, n = t.length - 1, c; n >= 0; n--)
     (c = t[n]) && (r = c(e, a, r) || r);
-  return r && ie(e, a, r), r;
+  return r && re(e, a, r), r;
 };
-const ne = {
+const ie = {
   snapchat: ["👻 أهلاً بمتابعي سناب", "اللي شفته في سناب… صار بين يديك", "اختيارات متابعينا جاهزة للطلب بخطوة وحدة", "👻 Hello Snapchat friends", "What you saw on Snap is one tap away", "Our followers’ picks, ready to order"],
   tiktok: ["🎵 جاي من تيك توك؟", "الترند اللي شفته… موجود هنا", "شوف القطع اللي يتكلمون عنها واطلبها قبل تخلص", "🎵 Came from TikTok?", "The trend you saw is right here", "See the pieces everyone talks about"],
   instagram: ["📸 من إنستقرام لك", "الإطلالة اللي عجبتك بانتظارك", "نفس القطع اللي شفتها في الصور، بجودة تشوفها بعينك", "📸 From Instagram to you", "The look you loved is waiting", "The same pieces from our posts"],
@@ -527,7 +527,7 @@ const ne = {
   facebook: ["أهلاً بمتابعي فيسبوك", "اللي شفته في الإعلان موجود هنا", "اطلبه الحين بخطوات بسيطة", "Hello Facebook friends", "What you saw in the ad is here", "Order it now in a few steps"],
   youtube: ["▶️ جاي من يوتيوب؟", "شفته في الفيديو… جربه بنفسك", "كل المنتجات اللي ظهرت بين يديك", "▶️ From YouTube?", "Saw it in the video? Try it yourself", "Everything from the video, here"],
   email: ["📩 أهلاً بمشتركينا", "جديدنا وصلك أول", "اختيارات خاصة لمشتركي النشرة", "📩 Hello subscribers", "Our latest, first for you", "Picks for our newsletter readers"]
-}, T = { morning: ["صباح الخير ☀️", "Good morning ☀️"], noon: ["يومك سعيد 🌤️", "Good afternoon 🌤️"], evening: ["مساء الخير 🌇", "Good evening 🌇"], night: ["مساء النور 🌙", "Good evening 🌙"], late: ["سهرانين؟ 🌌", "Up late? 🌌"] }, oe = {
+}, T = { morning: ["صباح الخير ☀️", "Good morning ☀️"], noon: ["يومك سعيد 🌤️", "Good afternoon 🌤️"], evening: ["مساء الخير 🌇", "Good evening 🌇"], night: ["مساء النور 🌙", "Good evening 🌙"], late: ["سهرانين؟ 🌌", "Up late? 🌌"] }, ne = {
   ramadan: ["رمضان كريم", "تجهيزات رمضان كلها في مكان واحد", "Ramadan Kareem", "Everything for Ramadan in one place"],
   eid_fitr: ["عيدكم مبارك", "كمّل فرحة العيد بإطلالة تليق", "Eid Mubarak", "Complete your Eid with the perfect look"],
   eid_adha: ["عيد أضحى مبارك", "أجمل ما يليق بأيام العيد", "Eid al-Adha Mubarak", "The finest for the Eid days"],
@@ -535,18 +535,18 @@ const ne = {
   founding: ["يوم التأسيس", "من إرثنا… لأيامنا", "Founding Day", "From our heritage to today"],
   white_friday: ["الجمعة البيضاء", "أقوى العروض بدأت", "White Friday", "The biggest deals are on"],
   payday: ["نزل الراتب؟ 🎉", "وقت تدلّل نفسك", "Payday 🎉", "Time to treat yourself"]
-}, se = { snapchat: ["سناب شات", "Snapchat"], tiktok: ["تيك توك", "TikTok"], instagram: ["إنستقرام", "Instagram"], google: ["قوقل", "Google"], x: ["إكس", "X"], whatsapp: ["واتساب", "WhatsApp"], facebook: ["فيسبوك", "Facebook"], youtube: ["يوتيوب", "YouTube"], email: ["البريد", "Email"], direct: ["زيارة مباشرة", "Direct visit"], other: ["رابط خارجي", "External link"] }, Y = class Y extends z {
+}, oe = { snapchat: ["سناب شات", "Snapchat"], tiktok: ["تيك توك", "TikTok"], instagram: ["إنستقرام", "Instagram"], google: ["قوقل", "Google"], x: ["إكس", "X"], whatsapp: ["واتساب", "WhatsApp"], facebook: ["فيسبوك", "Facebook"], youtube: ["يوتيوب", "YouTube"], email: ["البريد", "Email"], direct: ["زيارة مباشرة", "Direct visit"], other: ["رابط خارجي", "External link"] }, Y = class Y extends z {
   constructor() {
     super(...arguments), this.prods = [], this.typed = 0, this.hasCart = !1, this.copied = !1, this.timer = 0;
   }
   willUpdate(e) {
-    e.has("config") && (h(this.c.show_products, !0) ? et(this.c.products, m(this.c.auto_source, "best_selling"), b(this.c.limit, 3)).then((a) => {
-      this.prods = Rt(a.items.filter((i) => !h(this.c.hide_oos, !0) || i.available), h(this.c.personalize, !0));
-    }) : et(this.c.products, m(this.c.auto_source, "best_selling"), 1).then((a) => {
+    e.has("config") && (g(this.c.show_products, !0) ? tt(this.c.products, m(this.c.auto_source, "best_selling"), b(this.c.limit, 3)).then((a) => {
+      this.prods = Tt(a.items.filter((i) => !g(this.c.hide_oos, !0) || i.available), g(this.c.personalize, !0));
+    }) : tt(this.c.products, m(this.c.auto_source, "best_selling"), 1).then((a) => {
       this.prods = a.items;
     }), jt().then((a) => {
       this.hasCart = !!a && a.count > 0;
-    }), this.typed = 0, clearInterval(this.timer), h(this.c.typewriter, !0) && !matchMedia("(prefers-reduced-motion: reduce)").matches ? this.timer = window.setInterval(() => {
+    }), this.typed = 0, clearInterval(this.timer), g(this.c.typewriter, !0) && !matchMedia("(prefers-reduced-motion: reduce)").matches ? this.timer = window.setInterval(() => {
       this.typed++, this.typed > 200 && clearInterval(this.timer);
     }, 45) : this.typed = 999);
   }
@@ -556,57 +556,57 @@ const ne = {
   /** Which merchant variant fits this visitor best (every rule it sets must match; more matched rules + priority wins). */
   pick(e) {
     let a = null, i = -1;
-    for (const r of Z(this.c.variants)) {
+    for (const r of Q(this.c.variants)) {
       let n = 0, c = !0;
-      const s = (g, C) => {
-        g && g !== "any" && (C ? n += 10 : c = !1);
+      const s = (p, C) => {
+        p && p !== "any" && (C ? n += 10 : c = !1);
       }, o = m(r.src, "any"), l = w(r.src_custom).toLowerCase();
       s(o, o === e.src), l && (e.raw.includes(l) || e.campaign.includes(l) ? n += 12 : c = !1);
       const u = m(r.device, "any");
       s(u, u === e.dev || u === e.os);
       const d = m(r.time, "any");
       s(d, d === e.dp);
-      const p = m(r.season, "any");
-      s(p, e.season.includes(p));
+      const h = m(r.season, "any");
+      s(h, e.season.includes(h));
       const y = m(r.visitor, "any");
       s(y, y === e.vis || y === "cart" && this.hasCart), c && n + b(r.priority, 0) > i && (i = n + b(r.priority, 0), a = r);
     }
     return a;
   }
   render() {
-    var K, X, V;
-    const e = this.c, a = dt(), i = Ot(b(e.sticky_days, 7)), r = pt(), n = Lt(), c = Wt(), o = re(Yt(), null, {}).active.map((x) => x.id), l = this.pick({ src: i.src, raw: i.raw, campaign: i.campaign, dev: r, os: Bt(), dp: n, season: o, vis: c }) ?? {}, u = m(e.smart_mode, "full"), d = Nt(), p = [];
-    let y = w(l.eyebrow) || w(e.eyebrow), g = w(l.title) || w(e.title), C = w(l.subtitle) || w(e.subtitle);
+    var J, K, X;
+    const e = this.c, a = lt(), i = Pt(b(e.sticky_days, 7)), r = ft(), n = Bt(), c = Lt(), o = ae(qt(), null, {}).active.map((x) => x.id), l = this.pick({ src: i.src, raw: i.raw, campaign: i.campaign, dev: r, os: Mt(), dp: n, season: o, vis: c }) ?? {}, u = m(e.smart_mode, "full"), d = Ft(), h = [];
+    let y = w(l.eyebrow) || w(e.eyebrow), p = w(l.title) || w(e.title), C = w(l.subtitle) || w(e.subtitle);
     if (!Object.keys(l).length && u !== "off") {
-      const x = o.map((wt) => oe[wt]).find(Boolean), I = ne[i.src], xt = d ? a ? `${T[n][1].replace(/ .+$/, "")} ${d}` : `${T[n][0].split(" ")[0]} ${T[n][0].split(" ")[1]} يا ${d}` : T[n][a ? 1 : 0];
-      u === "full" && x && h(e.auto_season, !0) ? (y = `${N[o[0]].emoji} ${x[a ? 2 : 0]}`, g = g && !h(e.override_title, !0) ? g : x[a ? 3 : 1]) : u === "full" && I ? (y = I[a ? 3 : 0], (h(e.override_title, !0) || !g) && (g = I[a ? 4 : 1], C = I[a ? 5 : 2])) : u === "full" && c !== "new" && !g && (g = a ? `Welcome back${d ? ", " + d : ""}` : `حياك من جديد${d ? " يا " + d : ""}`), y || (y = c === "new" ? a ? `Welcome to ${at() || "our store"}` : `أهلاً بك في ${at() || "متجرنا"}` : xt);
+      const x = o.map((xt) => ne[xt]).find(Boolean), I = ie[i.src], yt = d ? a ? `${T[n][1].replace(/ .+$/, "")} ${d}` : `${T[n][0].split(" ")[0]} ${T[n][0].split(" ")[1]} يا ${d}` : T[n][a ? 1 : 0];
+      u === "full" && x && g(e.auto_season, !0) ? (y = `${N[o[0]].emoji} ${x[a ? 2 : 0]}`, p = p && !g(e.override_title, !0) ? p : x[a ? 3 : 1]) : u === "full" && I ? (y = I[a ? 3 : 0], (g(e.override_title, !0) || !p) && (p = I[a ? 4 : 1], C = I[a ? 5 : 2])) : u === "full" && c !== "new" && !p && (p = a ? `Welcome back${d ? ", " + d : ""}` : `حياك من جديد${d ? " يا " + d : ""}`), y || (y = c === "new" ? a ? `Welcome to ${et() || "our store"}` : `أهلاً بك في ${et() || "متجرنا"}` : yt);
     }
-    g || (g = a ? "Picked for you, today" : "اختيارات تليق بك… اليوم"), i.src !== "direct" && p.push((a ? "Visiting from " : "قادم من ") + (((K = se[i.src]) == null ? void 0 : K[a ? 1 : 0]) ?? i.raw)), o[0] && p.push(N[o[0]].emoji + " " + N[o[0]][a ? "en" : "ar"]), p.push(r === "mobile" ? v("📱 جوال", "📱 Mobile") : v("🖥️ كمبيوتر", "🖥️ Desktop")), c !== "new" && p.push(v("زيارة عائدة", "Returning visit"));
-    const H = String(r === "mobile" && (l.image_m || e.image_m) || l.image || e.image || ((X = this.prods[0]) == null ? void 0 : X.image) || ""), gt = w(l.button) || w(e.button, v("تسوّق الآن", "Shop now")), ht = String(l.link || e.link || ((V = this.prods[0]) == null ? void 0 : V.url) || "/"), U = w(l.button2) || w(e.button2), mt = String(l.link2 || e.link2 || ""), B = String(l.coupon || e.coupon || ""), bt = m(e.layout, "overlay"), yt = this.typed >= g.length ? g : g.slice(0, this.typed), J = String(l.accent || "");
+    p || (p = a ? "Picked for you, today" : "اختيارات تليق بك… اليوم"), i.src !== "direct" && h.push((a ? "Visiting from " : "قادم من ") + (((J = oe[i.src]) == null ? void 0 : J[a ? 1 : 0]) ?? i.raw)), o[0] && h.push(N[o[0]].emoji + " " + N[o[0]][a ? "en" : "ar"]), h.push(r === "mobile" ? v("📱 جوال", "📱 Mobile") : v("🖥️ كمبيوتر", "🖥️ Desktop")), c !== "new" && h.push(v("زيارة عائدة", "Returning visit"));
+    const H = String(r === "mobile" && (l.image_m || e.image_m) || l.image || e.image || ((K = this.prods[0]) == null ? void 0 : K.image) || ""), ht = w(l.button) || w(e.button, v("تسوّق الآن", "Shop now")), pt = String(l.link || e.link || ((X = this.prods[0]) == null ? void 0 : X.url) || "/"), U = w(l.button2) || w(e.button2), gt = String(l.link2 || e.link2 || ""), B = String(l.coupon || e.coupon || ""), mt = m(e.layout, "overlay"), bt = this.typed >= p.length ? p : p.slice(0, this.typed);
     return this.shell(f`
       ${this.hints([
-      !Z(e.variants).length && v("لم تضف نسخاً مخصصة بعد؛ العنصر يعمل الآن بنصوص ذكية تلقائية لكل مصدر وموسم. أضف «نسخة» لتتحكم بها.", "No variants yet: smart built-in copy is used for each source and season."),
+      !Q(e.variants).length && v("لم تضف نسخاً مخصصة بعد؛ العنصر يعمل الآن بنصوص ذكية تلقائية لكل مصدر وموسم. أضف «نسخة» لتتحكم بها.", "No variants yet: smart built-in copy is used for each source and season."),
       !e.image && v("لا توجد صورة؛ نستخدم صورة أول منتج من متجرك تلقائياً.", "No image set: the first store product image is used."),
       v("جرّب الآن: أضف ?utm_source=snapchat أو ?tw_date=2027-02-10 لرابط المعاينة.", "Try ?utm_source=snapchat or ?tw_date=2027-02-10 on the preview URL.")
     ])}
-      <div class="hero" style=${`--h:${b(e.height, 78)}vh;--ov2:${b(e.overlay, 50) / 100};--ts2:${b(e.headline_size, 60)}px;${J ? `--a:${J};` : ""}`}>
+      <div class="hero" style=${`--h:${b(e.height, 78)}vh;--ov2:${b(e.overlay, 50) / 100};--ts2:${b(e.headline_size, 60)}px;`}>
         ${H ? f`<div class="media"><img src=${H} alt="" fetchpriority="high" /></div>` : ""}
         <div class="txt">
           ${y ? f`<span class="eb">${y}</span>` : ""}
-          <h1>${yt}${this.typed < g.length ? f`<span class="cur"></span>` : ""}</h1>
+          <h1>${bt}${this.typed < p.length ? f`<span class="cur"></span>` : ""}</h1>
           ${C ? f`<p class="lead">${C}</p>` : ""}
-          ${B && h(e.show_coupon, !0) ? f`<button class="cp" @click=${() => {
+          ${B && g(e.show_coupon, !0) ? f`<button class="cp" @click=${() => {
       var x;
       (x = navigator.clipboard) == null || x.writeText(B), this.copied = !0, setTimeout(() => this.copied = !1, 1800);
     }}>${v("كود الخصم", "Code")} <code>${B}</code><span>${this.copied ? v("تم النسخ ✓", "Copied ✓") : v("انسخ", "Copy")}</span></button>` : ""}
-          <div class="cta"><a class="btn" href=${ht}>${gt}</a>${U ? f`<a class="btn ghost" href=${mt || "#"}>${U}</a>` : ""}</div>
-          ${h(e.show_products, !0) && this.prods.length ? f`<div class="mini">${this.prods.slice(0, b(e.limit, 3)).map((x) => f`<a href=${x.url}><img src=${x.image} alt="" /><div><span>${x.name}</span><b>${W(x.price)}</b></div></a>`)}</div>` : ""}
-          ${h(e.show_reason, !1) ? f`<div class="why">${p.map((x) => f`<i>${x}</i>`)}</div>` : ""}
+          <div class="cta"><a class="btn" href=${pt}>${ht}</a>${U ? f`<a class="btn ghost" href=${gt || "#"}>${U}</a>` : ""}</div>
+          ${g(e.show_products, !0) && this.prods.length ? f`<div class="mini">${this.prods.slice(0, b(e.limit, 3)).map((x) => f`<a href=${x.url}><img src=${x.image} alt="" /><div><span>${x.name}</span><b>${W(x.price)}</b></div></a>`)}</div>` : ""}
+          ${g(e.show_reason, !1) ? f`<div class="why">${h.map((x) => f`<i>${x}</i>`)}</div>` : ""}
         </div>
-      </div>`, { eyebrow: "", title: "", sub: "" }, `lay-${bt} ${h(e.kenburns, !0) ? "kb" : ""} ${m(e.s_width, "normal") === "full" ? "full" : ""}`, `--dir:${document.documentElement.dir === "ltr" ? "90deg" : "270deg"}`, !1);
+      </div>`, { eyebrow: "", title: "", sub: "" }, `lay-${mt} ${g(e.kenburns, !0) ? "kb" : ""} ${m(e.s_width, "normal") === "full" ? "full" : ""}`, `--dir:${document.documentElement.dir === "ltr" ? "90deg" : "270deg"}`, !1);
   }
 };
-Y.styles = [z.base, ct`
+Y.styles = [z.base, st`
     .hero { position: relative; min-height: var(--h, 78vh); display: grid; align-items: center; border-radius: var(--r); overflow: hidden; background: var(--CARD); box-shadow: var(--sh); }
     .full .hero { border-radius: 0; }
     .media { position: absolute; inset: 0; } .media img { width: 100%; height: 100%; object-fit: cover; }
@@ -633,16 +633,16 @@ Y.styles = [z.base, ct`
     .mini span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px; display: block; }
   `];
 let S = Y;
-O([
+M([
   G()
 ], S.prototype, "prods");
-O([
+M([
   G()
 ], S.prototype, "typed");
-O([
+M([
   G()
 ], S.prototype, "hasCart");
-O([
+M([
   G()
 ], S.prototype, "copied");
 typeof S < "u" && S.registerSallaComponent("salla-baseera-hero");

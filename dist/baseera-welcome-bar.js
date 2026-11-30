@@ -1,23 +1,23 @@
-import { LitElement as it, nothing as C, html as c, css as J } from "lit";
-import { property as nt, state as G } from "lit/decorators.js";
-const f = () => window.salla ?? window.Salla, K = async () => {
+import { LitElement as nt, nothing as C, html as c, css as K } from "lit";
+import { property as ot, state as I } from "lit/decorators.js";
+const h = () => window.salla ?? window.Salla, X = async () => {
   var r, t;
   try {
-    await ((t = (r = f()) == null ? void 0 : r.onReady) == null ? void 0 : t.call(r));
+    await ((t = (r = h()) == null ? void 0 : r.onReady) == null ? void 0 : t.call(r));
   } catch {
   }
-}, X = () => {
+}, V = () => {
   var r, t, e, i, a;
   try {
-    const n = ((t = (r = f()) == null ? void 0 : r.lang) == null ? void 0 : t.locale) ?? ((a = (i = (e = f()) == null ? void 0 : e.config) == null ? void 0 : i.get) == null ? void 0 : a.call(i, "user.language_code"));
+    const n = ((t = (r = h()) == null ? void 0 : r.lang) == null ? void 0 : t.locale) ?? ((a = (i = (e = h()) == null ? void 0 : e.config) == null ? void 0 : i.get) == null ? void 0 : a.call(i, "user.language_code"));
     if (typeof n == "string" && n) return n.slice(0, 2);
   } catch {
   }
   return (document.documentElement.lang || "ar").slice(0, 2);
-}, V = () => X() === "en", x = (r, t) => V() ? t : r, ot = (r) => {
+}, Q = () => V() === "en", x = (r, t) => Q() ? t : r, st = (r) => {
   var t, e, i;
   try {
-    return (i = (e = (t = f()) == null ? void 0 : t.config) == null ? void 0 : e.get) == null ? void 0 : i.call(e, r);
+    return (i = (e = (t = h()) == null ? void 0 : t.config) == null ? void 0 : e.get) == null ? void 0 : i.call(e, r);
   } catch {
     return;
   }
@@ -34,71 +34,71 @@ const f = () => window.salla ?? window.Salla, K = async () => {
   }
   if (typeof r == "number" || typeof r == "boolean") return String(r);
   if (typeof r == "object") {
-    const e = r, i = e[X()] ?? e.ar ?? e.en ?? Object.values(e).find((a) => typeof a == "string" && a);
+    const e = r, i = e[V()] ?? e.ar ?? e.en ?? Object.values(e).find((a) => typeof a == "string" && a);
     return typeof i == "string" && i.trim() ? i : t;
   }
   return t;
 }, p = (r, t = "") => {
   const e = Array.isArray(r) ? r[0] : r, i = typeof e == "object" && e ? e.value : e;
   return i == null || i === "" ? t : String(i);
-}, u = (r, t = 0) => {
+}, f = (r, t = 0) => {
   const e = Number(r);
   return r === "" || r == null || !Number.isFinite(e) ? t : e;
-}, h = (r, t = !1) => r == null || r === "" ? t : r === !0 || r === "true" || r === 1 || r === "1", st = (r) => Array.isArray(r) ? r : [], O = (r) => {
+}, u = (r, t = !1) => r == null || r === "" ? t : r === !0 || r === "true" || r === 1 || r === "1", ct = (r) => Array.isArray(r) ? r : [], M = (r) => {
   const t = typeof r == "object" && r ? r.amount : r, e = Number(t);
   return Number.isFinite(e) ? e : 0;
-}, M = (r) => {
+}, W = (r) => {
   var t, e;
   try {
-    const i = (e = (t = f()) == null ? void 0 : t.money) == null ? void 0 : e.call(t, r);
+    const i = (e = (t = h()) == null ? void 0 : t.money) == null ? void 0 : e.call(t, r);
     if (i) return String(i);
   } catch {
   }
   return `${Math.round(r * 100) / 100} ${x("ر.س", "SAR")}`;
 };
-async function ct(r, t = 1, e) {
+async function lt(r, t = 1, e) {
   var i, a, n;
-  await K();
+  await X();
   try {
-    return await ((n = (a = (i = f()) == null ? void 0 : i.cart) == null ? void 0 : a.addItem) == null ? void 0 : n.call(a, e ? { id: r, quantity: t, notes: e } : { id: r, quantity: t })), !0;
+    return await ((n = (a = (i = h()) == null ? void 0 : i.cart) == null ? void 0 : a.addItem) == null ? void 0 : n.call(a, e ? { id: r, quantity: t, notes: e } : { id: r, quantity: t })), !0;
   } catch {
     return !1;
   }
 }
-function lt(r, t = !0) {
+function dt(r, t = !0) {
   var e, i, a;
   try {
-    (a = t ? (e = f()) == null ? void 0 : e.success : (i = f()) == null ? void 0 : i.error) == null || a(r);
+    (a = t ? (e = h()) == null ? void 0 : e.success : (i = h()) == null ? void 0 : i.error) == null || a(r);
   } catch {
   }
 }
-async function dt() {
+async function pt() {
   var r, t, e, i, a, n, l, o;
-  await K();
+  await X();
   try {
-    const g = await ((l = ((t = (r = f()) == null ? void 0 : r.cart) == null ? void 0 : t.details) ?? ((a = (i = (e = f()) == null ? void 0 : e.cart) == null ? void 0 : i.api) == null ? void 0 : a.details)) == null ? void 0 : l.call((n = f()) == null ? void 0 : n.cart, null)), s = ((o = g == null ? void 0 : g.data) == null ? void 0 : o.cart) ?? (g == null ? void 0 : g.data) ?? g;
+    const g = await ((l = ((t = (r = h()) == null ? void 0 : r.cart) == null ? void 0 : t.details) ?? ((a = (i = (e = h()) == null ? void 0 : e.cart) == null ? void 0 : i.api) == null ? void 0 : a.details)) == null ? void 0 : l.call((n = h()) == null ? void 0 : n.cart, null)), s = ((o = g == null ? void 0 : g.data) == null ? void 0 : o.cart) ?? (g == null ? void 0 : g.data) ?? g;
     if (!s) return null;
     const v = Array.isArray(s.items) ? s.items : [];
-    return { total: O(s.sub_total ?? s.total), count: v.reduce((m, _) => m + O(_.quantity || 1), 0), ids: v.map((m) => Number(m.product_id ?? m.id)) };
+    return { total: M(s.sub_total ?? s.total), count: v.reduce((m, _) => m + M(_.quantity || 1), 0), ids: v.map((m) => Number(m.product_id ?? m.id)) };
   } catch {
     return null;
   }
 }
-const pt = (r, t) => {
+const gt = (r, t) => {
   var e, i, a;
   try {
-    (a = (i = (e = f()) == null ? void 0 : e.event) == null ? void 0 : i.on) == null || a.call(i, r, t);
+    (a = (i = (e = h()) == null ? void 0 : e.event) == null ? void 0 : i.on) == null || a.call(i, r, t);
   } catch {
   }
-}, gt = () => String(ot("user.first_name") ?? "").trim(), S = "tw_smart_mem_v1", W = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
+}, ut = () => String(st("user.first_name") ?? "").trim(), S = "tw_smart_mem_v1", U = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
 function k() {
   try {
-    return { ...W(), ...JSON.parse(localStorage.getItem(S) || "{}") };
+    return { ...U(), ...JSON.parse(localStorage.getItem(S) || "{}") };
   } catch {
-    return W();
+    return U();
   }
 }
-function ut(r) {
+function ft(r) {
   try {
     localStorage.setItem(S, JSON.stringify(r));
   } catch {
@@ -106,9 +106,9 @@ function ut(r) {
 }
 function $(r) {
   const t = k();
-  return r(t), ut(t), t;
+  return r(t), ft(t), t;
 }
-function ft() {
+function ht() {
   let r = !1;
   try {
     r = !sessionStorage.getItem(S), sessionStorage.setItem(S, "1");
@@ -118,12 +118,12 @@ function ft() {
     t.visits += 1, t.last = Date.now();
   }) : k();
 }
-const F = (r, t = 1) => $((e) => {
+const G = (r, t = 1) => $((e) => {
   e.seen[r.id] = (e.seen[r.id] || 0) + t, e.prices = [...e.prices.slice(-29), r.price], r.category && (e.tags[r.category] = (e.tags[r.category] || 0) + t);
 });
-let U = !1;
-function ht() {
-  U || (U = !0, pt("cart::item.added", (r) => {
+let H = !1;
+function bt() {
+  H || (H = !0, gt("cart::item.added", (r) => {
     var e;
     const t = Number(((e = r == null ? void 0 : r.data) == null ? void 0 : e.product_id) ?? 0);
     t && $((i) => {
@@ -131,7 +131,7 @@ function ht() {
     });
   }));
 }
-const bt = [
+const mt = [
   [/snap/, "snapchat"],
   [/tiktok/, "tiktok"],
   [/insta/, "instagram"],
@@ -142,7 +142,7 @@ const bt = [
   [/(youtube|youtu\.be)/, "youtube"],
   [/(mail|newsletter|klaviyo)/, "email"]
 ];
-function mt() {
+function xt() {
   const r = new URLSearchParams(location.search);
   let t = (r.get("utm_source") || r.get("source") || r.get("ref") || "").toLowerCase();
   t || (r.get("ScCid") || r.get("sccid") ? t = "snapchat" : r.get("ttclid") ? t = "tiktok" : r.get("gclid") ? t = "google" : r.get("fbclid") ? t = "facebook" : r.get("twclid") && (t = "x"));
@@ -153,52 +153,52 @@ function mt() {
       a !== location.hostname && (t = a);
     } catch {
     }
-  const i = bt.find(([a]) => a.test(t));
+  const i = mt.find(([a]) => a.test(t));
   return { src: t ? i ? i[1] : "other" : "direct", raw: t, campaign: (r.get("utm_campaign") || "").toLowerCase() };
 }
-function xt(r = 7) {
-  const t = mt(), e = k(), i = Date.now() - (e.last || 0) > r * 864e5;
+function vt(r = 7) {
+  const t = xt(), e = k(), i = Date.now() - (e.last || 0) > r * 864e5;
   t.src !== "direct" && $((n) => {
     n.srcLast = t.src, (!n.srcFirst || i) && (n.srcFirst = t.src);
   });
   const a = r > 0 && !i ? e.srcLast : "";
   return { ...t, src: t.src !== "direct" ? t.src : a || "direct", first: e.srcFirst || t.src };
 }
-const Q = () => {
+const Z = () => {
   const r = innerWidth, t = navigator.userAgent;
   return /iPad|Tablet/i.test(t) || r >= 700 && r < 1024 && "ontouchstart" in window ? "tablet" : /Mobi|Android|iPhone/i.test(t) || r < 700 ? "mobile" : "desktop";
-}, vt = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "other", wt = (r = /* @__PURE__ */ new Date()) => {
+}, wt = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "other", yt = (r = /* @__PURE__ */ new Date()) => {
   const t = r.getHours();
   return t >= 5 && t < 11 ? "morning" : t >= 11 && t < 15 ? "noon" : t >= 15 && t < 19 ? "evening" : t >= 19 ? "night" : "late";
-}, yt = (r = 4) => {
+}, kt = (r = 4) => {
   const t = k().visits;
   return t <= 1 ? "new" : t >= r ? "loyal" : "returning";
-}, kt = () => {
+}, $t = () => {
   try {
     return window.top !== window.self || /[?&](preview|edit_mode|theme_preview)=/.test(location.search);
   } catch {
     return !0;
   }
 };
-var $t = Object.defineProperty, _t = (r, t, e, i) => {
+var _t = Object.defineProperty, At = (r, t, e, i) => {
   for (var a = void 0, n = r.length - 1, l; n >= 0; n--)
     (l = r[n]) && (a = l(t, e, a) || a);
-  return a && $t(t, e, a), a;
+  return a && _t(t, e, a), a;
 };
-const At = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, H = /* @__PURE__ */ new Set();
-function Ct(r) {
-  const t = At[r];
-  if (!t || H.has(t)) return t;
-  H.add(t);
+const Ct = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, Y = /* @__PURE__ */ new Set();
+function St(r) {
+  const t = Ct[r];
+  if (!t || Y.has(t)) return t;
+  Y.add(t);
   const e = document.createElement("link");
   return e.rel = "stylesheet", e.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(t)}:wght@400;500;700;800&display=swap`, document.head.appendChild(e), t;
 }
-const St = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, zt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], D = class D extends it {
+const zt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, Nt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], F = class F extends nt {
   get c() {
     return this.config ?? {};
   }
   connectedCallback() {
-    super.connectedCallback(), ht(), ft();
+    super.connectedCallback(), bt(), ht();
   }
   firstUpdated() {
     if (!("IntersectionObserver" in window)) {
@@ -214,19 +214,17 @@ const St = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     var t;
     super.disconnectedCallback(), (t = this.io) == null || t.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const t = this.c, e = Date.now(), i = Date.parse(String(t.s_from || "")), a = Date.parse(String(t.s_to || ""));
-    if (Number.isFinite(i) && e < i || Number.isFinite(a) && e > a) return !0;
-    const n = Q();
-    return !!(h(t.s_hide_mobile) && n === "mobile" || h(t.s_hide_desktop) && n !== "mobile");
+    const t = this.c, e = Z();
+    return !!(u(t.s_hide_mobile) && e === "mobile" || u(t.s_hide_desktop) && e !== "mobile");
   }
   vars(t = "") {
     const e = this.c, i = [], a = (l, o) => {
       o !== "" && o != null && i.push(`${l}:${o}`);
     };
-    a("--a", e.s_accent || ""), a("--a2", e.s_accent2 || ""), a("--bgc", e.s_bg || ""), a("--fgc", e.s_text || ""), a("--cardc", e.s_card || ""), a("--r", `${u(e.s_radius, 22)}px`), a("--gap", `${u(e.s_gap, 18)}px`), a("--ts", `${u(e.s_title_size, 38)}px`), a("--fs", `${u(e.s_text_size, 16)}px`), a("--pt", `${u(e.s_pad_top, 56)}px`), a("--pb", `${u(e.s_pad_bottom, 56)}px`), a("--maxw", St[p(e.s_width, "normal")] ?? "1240px"), a("--sh", zt[Math.max(0, Math.min(5, u(e.s_shadow, 2)))]), a("--ms", `${u(e.s_anim_ms, 700)}ms`), a("--ov", String(u(e.s_overlay, 45) / 100)), e.s_bg_image && a("--bgimg", `url("${String(e.s_bg_image)}")`);
-    const n = Ct(p(e.s_font, "inherit"));
+    u(e.s_custom_colors) && (a("--a", e.s_accent || ""), a("--a2", e.s_accent2 || ""), a("--bgc", e.s_bg || ""), a("--fgc", e.s_text || ""), a("--cardc", e.s_card || "")), a("--r", `${f(e.s_radius, 22)}px`), a("--gap", `${f(e.s_gap, 18)}px`), a("--ts", `${f(e.s_title_size, 38)}px`), a("--fs", `${f(e.s_text_size, 16)}px`), a("--pt", `${f(e.s_pad_top, 56)}px`), a("--pb", `${f(e.s_pad_bottom, 56)}px`), a("--maxw", zt[p(e.s_width, "normal")] ?? "1240px"), a("--sh", Nt[Math.max(0, Math.min(5, f(e.s_shadow, 2)))]), a("--ms", `${f(e.s_anim_ms, 700)}ms`), a("--ov", String(f(e.s_overlay, 45) / 100)), e.s_bg_image && a("--bgimg", `url("${String(e.s_bg_image)}")`);
+    const n = St(p(e.s_font, "inherit"));
     return n && a("font-family", `'${n}', inherit`), i.join(";") + (t ? ";" + t : "");
   }
   cls() {
@@ -238,15 +236,15 @@ const St = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       `an-${p(t.s_anim, "rise")}`,
       `pt-${p(t.s_pattern, "none")}`,
       `bs-${p(t.s_btn_style, "pill")}`,
-      h(t.s_border) ? "bordered" : "",
-      h(t.s_stagger, !0) ? "stagger" : "",
+      u(t.s_border) ? "bordered" : "",
+      u(t.s_stagger, !0) ? "stagger" : "",
       t.s_bg_image ? "has-img" : ""
     ].join(" ");
   }
   /** Section shell with the optional eyebrow, title and subtitle the merchant set (defaults are smart, in both languages). */
   shell(t, e = {}, i = "", a = "", n = !0) {
     if (this.hiddenNow()) return C;
-    const l = this.c, o = b(l.eyebrow, e.eyebrow ?? ""), g = b(l.title, e.title ?? ""), s = b(l.subtitle, e.sub ?? ""), v = n && h(l.s_show_head, !0) && (o || g || s);
+    const l = this.c, o = b(l.eyebrow, e.eyebrow ?? ""), g = b(l.title, e.title ?? ""), s = b(l.subtitle, e.sub ?? ""), v = n && u(l.s_show_head, !0) && (o || g || s);
     return c`<section class="${this.cls()} ${i}" style=${this.vars(a)} id=${String(l.s_anchor || "") || C}>
       <div class="wrap">${v ? c`<header class="head">${o ? c`<span class="eyebrow">${o}</span>` : ""}${g ? c`<h2 class="title">${g}</h2>` : ""}${s ? c`<p class="sub">${s}</p>` : ""}</header>` : ""}
       ${t}</div></section>`;
@@ -254,24 +252,24 @@ const St = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
   /** Setup hints for the merchant, shown only inside Salla's theme editor preview, never to shoppers. */
   hints(t) {
     const e = t.filter(Boolean);
-    return !e.length || !kt() || !h(this.c.s_hints, !0) ? "" : c`<aside class="hints" role="note"><b>💡 ${x("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${e.map((i) => c`<li>${i}</li>`)}</ul></aside>`;
+    return !e.length || !$t() || !u(this.c.s_hints, !0) ? "" : c`<aside class="hints" role="note"><b>💡 ${x("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${e.map((i) => c`<li>${i}</li>`)}</ul></aside>`;
   }
   card(t, e = {}) {
     var i;
     return c`<article class="pc ${t.available ? "" : "oos"}">
-      <a class="ph" href=${t.url} @click=${() => F(t)}><img src=${t.image} alt=${t.name} loading="lazy" />${(i = e.badges) != null && i.length ? c`<span class="badges">${e.badges}</span>` : ""}</a>
-      <div class="pb"><a class="pn" href=${t.url} @click=${() => F(t)}>${t.name}</a>
-        <div class="pr"><b>${M(t.price)}</b>${t.regular > t.price ? c`<s>${M(t.regular)}</s>` : ""}</div>
+      <a class="ph" href=${t.url} @click=${() => G(t)}><img src=${t.image} alt=${t.name} loading="lazy" />${(i = e.badges) != null && i.length ? c`<span class="badges">${e.badges}</span>` : ""}</a>
+      <div class="pb"><a class="pn" href=${t.url} @click=${() => G(t)}>${t.name}</a>
+        <div class="pr"><b>${W(t.price)}</b>${t.regular > t.price ? c`<s>${W(t.regular)}</s>` : ""}</div>
         ${e.rating !== !1 && t.rating > 0 ? c`<div class="rt">★ ${t.rating.toFixed(1)}${t.ratingCount ? c` <small>(${t.ratingCount})</small>` : ""}</div>` : ""}
         ${e.extra ?? ""}
         ${e.quick !== !1 ? c`<button class="btn sm" ?disabled=${!t.available} @click=${() => this.add(t)}>${t.available ? x("أضف للسلة", "Add to cart") : x("نفدت الكمية", "Sold out")}</button>` : ""}
       </div></article>`;
   }
   async add(t, e = 1, i) {
-    F(t, 3), await ct(t.id, e, i) ? lt(x("تمت الإضافة للسلة", "Added to cart")) : location.href = t.url;
+    G(t, 3), await lt(t.id, e, i) ? dt(x("تمت الإضافة للسلة", "Added to cart")) : location.href = t.url;
   }
 };
-D.base = J`
+F.base = K`
   :host { display: block; font-family: inherit; direction: inherit;
     --A: var(--a, var(--color-primary, #b88a44)); --A2: var(--a2, color-mix(in srgb, var(--A) 55%, #000)); --BG: var(--bgc, transparent); --FG: var(--fgc, inherit); --CARD: var(--cardc, #fff); --LINE: color-mix(in srgb, currentColor 14%, transparent); }
   :host([hidden]) { display: none; }
@@ -287,6 +285,8 @@ D.base = J`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -341,16 +341,16 @@ D.base = J`
   .stagger .wrap > *:nth-child(2) { transition-delay: .08s; } .stagger .wrap > *:nth-child(3) { transition-delay: .16s; } .stagger .wrap > *:nth-child(4) { transition-delay: .24s; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } :host .sec .wrap > * { opacity: 1 !important; transform: none !important; filter: none !important; } }
   `;
-let y = D;
-_t([
-  nt({ type: Object })
+let y = F;
+At([
+  ot({ type: Object })
 ], y.prototype, "config");
-var Nt = Object.defineProperty, I = (r, t, e, i) => {
+var Gt = Object.defineProperty, E = (r, t, e, i) => {
   for (var a = void 0, n = r.length - 1, l; n >= 0; n--)
     (l = r[n]) && (a = l(t, e, a) || a);
-  return a && Nt(t, e, a), a;
+  return a && Gt(t, e, a), a;
 };
-const Y = {
+const J = {
   snapchat: ["👻 أهلاً بمتابعي سناب! تصفّح اختياراتنا لك", "👻 Hi Snapchat friends! Browse our picks"],
   tiktok: ["🎵 شفت الترند؟ هو هنا", "🎵 Saw the trend? It is here"],
   instagram: ["📸 الإطلالة اللي شفتها في إنستقرام بانتظارك", "📸 The look from Instagram is waiting"],
@@ -359,52 +359,52 @@ const Y = {
   new: ["✨ أول زيارة؟ حياك الله", "✨ First visit? Welcome"],
   returning: ["👋 حياك من جديد", "👋 Welcome back"],
   loyal: ["💛 شكراً إنك من عملائنا الدائمين", "💛 Thank you for being a regular"]
-}, E = class E extends y {
+}, R = class R extends y {
   constructor() {
     super(...arguments), this.closed = !1, this.hasCart = !1, this.copied = !1;
   }
   willUpdate(t) {
     if (!t.has("config")) return;
     const e = String(this.c.s_anchor || "bar"), i = k().dismissed[e] || 0;
-    this.closed = h(this.c.dismissible, !0) && Date.now() - i < u(this.c.remember_days, 3) * 864e5, dt().then((a) => this.hasCart = !!a && a.count > 0);
+    this.closed = u(this.c.dismissible, !0) && Date.now() - i < f(this.c.remember_days, 3) * 864e5, pt().then((a) => this.hasCart = !!a && a.count > 0);
   }
   render() {
-    var q, B;
+    var B, T;
     if (this.closed || this.hiddenNow()) return C;
-    const t = this.c, e = V(), i = xt(u(t.sticky_days, 7)), a = Q(), n = wt(), l = yt();
+    const t = this.c, e = Q(), i = vt(f(t.sticky_days, 7)), a = Z(), n = yt(), l = kt();
     let o = null, g = -1;
-    for (const d of st(t.rules)) {
-      let z = 0, T = !0;
-      const A = (P, at) => {
-        P && P !== "any" && (at ? z++ : T = !1);
+    for (const d of ct(t.rules)) {
+      let z = 0, P = !0;
+      const A = (O, it) => {
+        O && O !== "any" && (it ? z++ : P = !1);
       };
-      A(p(d.src, "any"), p(d.src) === i.src), A(p(d.device, "any"), p(d.device) === a || p(d.device) === vt()), A(p(d.time, "any"), p(d.time) === n);
+      A(p(d.src, "any"), p(d.src) === i.src), A(p(d.device, "any"), p(d.device) === a || p(d.device) === wt()), A(p(d.time, "any"), p(d.time) === n);
       const N = p(d.visitor, "any");
-      A(N, N === l || N === "cart" && this.hasCart), T && z > g && (g = z, o = d);
+      A(N, N === l || N === "cart" && this.hasCart), P && z > g && (g = z, o = d);
     }
     let s = o ? b(o.message) : "";
     const v = o ? b(o.emoji) : "";
-    if (!s && h(t.auto_messages, !0)) {
-      const d = gt();
-      this.hasCart && h(t.cart_reminder, !0) ? s = x("🛒 سلتك محفوظة، كمّل طلبك متى ما تبي", "🛒 Your cart is saved, check out anytime") : s = ((q = Y[i.src]) == null ? void 0 : q[e ? 1 : 0]) || (((B = Y[l]) == null ? void 0 : B[e ? 1 : 0]) ?? ""), d && s && (s = s.replace(/^(\S+)\s/, `$1 ${e ? d + "," : "يا " + d + "،"} `));
+    if (!s && u(t.auto_messages, !0)) {
+      const d = ut();
+      this.hasCart && u(t.cart_reminder, !0) ? s = x("🛒 سلتك محفوظة، كمّل طلبك متى ما تبي", "🛒 Your cart is saved, check out anytime") : s = ((B = J[i.src]) == null ? void 0 : B[e ? 1 : 0]) || (((T = J[l]) == null ? void 0 : T[e ? 1 : 0]) ?? ""), d && s && (s = s.replace(/^(\S+)\s/, `$1 ${e ? d + "," : "يا " + d + "،"} `));
     }
     if (s || (s = b(t.fallback)), !s) return C;
-    const m = String((o == null ? void 0 : o.coupon) || t.coupon || ""), _ = String((o == null ? void 0 : o.link) || t.link || ""), Z = b(o == null ? void 0 : o.link_text) || b(t.link_text, x("تسوّق الآن", "Shop now")), R = String((o == null ? void 0 : o.bg) || t.bar_bg || ""), j = String(t.bar_text || ""), tt = p(t.position, "static"), et = h(t.marquee, !1), rt = () => {
+    const m = String((o == null ? void 0 : o.coupon) || t.coupon || ""), _ = String((o == null ? void 0 : o.link) || t.link || ""), tt = b(o == null ? void 0 : o.link_text) || b(t.link_text, x("تسوّق الآن", "Shop now")), j = u(t.custom_bar_colors, !1), D = j ? String((o == null ? void 0 : o.bg) || t.bar_bg || "") : "", L = j ? String(t.bar_text || "") : "", et = p(t.position, "static"), rt = u(t.marquee, !1), at = () => {
       this.closed = !0, $((d) => {
         d.dismissed[String(t.s_anchor || "bar")] = Date.now();
       });
-    }, L = c`${v ? c`<span class="em">${v}</span>` : ""}<span>${s}</span>
+    }, q = c`${v ? c`<span class="em">${v}</span>` : ""}<span>${s}</span>
       ${m ? c`<button class="code" @click=${() => {
       var d;
       (d = navigator.clipboard) == null || d.writeText(m), this.copied = !0, setTimeout(() => this.copied = !1, 1500);
     }}>${this.copied ? "✓" : m}</button>` : ""}
-      ${_ ? c`<a href=${_}>${Z} ${e ? "→" : "←"}</a>` : ""}`;
-    return c`<div class="bar pos-${tt}" role="status" style=${this.vars(`${R ? `--barbg:${R};` : ""}${j ? `--barfg:${j};` : ""}--spd:${u(t.speed, 18)}s;--mqx:${document.documentElement.dir === "ltr" ? "-100%" : "100%"}`)}>
-      ${et ? c`<div class="mq"><span>${L}</span></div>` : L}
-      ${h(t.dismissible, !0) ? c`<button class="x" aria-label=${x("إغلاق", "Close")} @click=${rt}>×</button>` : ""}</div>`;
+      ${_ ? c`<a href=${_}>${tt} ${e ? "→" : "←"}</a>` : ""}`;
+    return c`<div class="bar pos-${et}" role="status" style=${this.vars(`${D ? `--barbg:${D};` : ""}${L ? `--barfg:${L};` : ""}--spd:${f(t.speed, 18)}s;--mqx:${document.documentElement.dir === "ltr" ? "-100%" : "100%"}`)}>
+      ${rt ? c`<div class="mq"><span>${q}</span></div>` : q}
+      ${u(t.dismissible, !0) ? c`<button class="x" aria-label=${x("إغلاق", "Close")} @click=${at}>×</button>` : ""}</div>`;
   }
 };
-E.styles = [y.base, J`
+R.styles = [y.base, K`
     .bar { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 11px 44px; min-height: 46px; background: var(--barbg, var(--A)); color: var(--barfg, #fff); font-weight: 600; font-size: 14px; position: relative; text-align: center; flex-wrap: wrap; }
     .pos-sticky { position: sticky; top: 0; z-index: 50; } .pos-float { position: fixed; z-index: 60; inset: auto 16px 16px 16px; border-radius: 18px; box-shadow: 0 20px 50px -20px #0008; max-width: 720px; margin: 0 auto; }
     .bar a { color: inherit; font-weight: 800; } .x { position: absolute; inset-inline-end: 10px; top: 50%; translate: 0 -50%; background: none; border: 0; color: inherit; font-size: 20px; cursor: pointer; opacity: .8; }
@@ -412,15 +412,15 @@ E.styles = [y.base, J`
     .mq { overflow: hidden; white-space: nowrap; width: 100%; } .mq span { display: inline-block; padding-inline-start: 100%; animation: mq var(--spd, 18s) linear infinite; } @keyframes mq { to { transform: translateX(var(--mqx, 100%)); } }
     .em { font-size: 18px; }
   `];
-let w = E;
-I([
-  G()
+let w = R;
+E([
+  I()
 ], w.prototype, "closed");
-I([
-  G()
+E([
+  I()
 ], w.prototype, "hasCart");
-I([
-  G()
+E([
+  I()
 ], w.prototype, "copied");
 typeof w < "u" && w.registerSallaComponent("salla-baseera-welcome-bar");
 export {

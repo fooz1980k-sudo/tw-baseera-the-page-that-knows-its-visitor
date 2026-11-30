@@ -1,20 +1,20 @@
-import { LitElement as P, nothing as A, html as s, css as E } from "lit";
-import { property as j, state as O } from "lit/decorators.js";
-const f = () => window.salla ?? window.Salla, T = async () => {
+import { LitElement as j, nothing as A, html as s, css as R } from "lit";
+import { property as O, state as D } from "lit/decorators.js";
+const b = () => window.salla ?? window.Salla, T = async () => {
   var r, t;
   try {
-    await ((t = (r = f()) == null ? void 0 : r.onReady) == null ? void 0 : t.call(r));
+    await ((t = (r = b()) == null ? void 0 : r.onReady) == null ? void 0 : t.call(r));
   } catch {
   }
-}, R = () => {
-  var r, t, e, i, a;
+}, F = () => {
+  var r, t, e, n, a;
   try {
-    const n = ((t = (r = f()) == null ? void 0 : r.lang) == null ? void 0 : t.locale) ?? ((a = (i = (e = f()) == null ? void 0 : e.config) == null ? void 0 : i.get) == null ? void 0 : a.call(i, "user.language_code"));
-    if (typeof n == "string" && n) return n.slice(0, 2);
+    const o = ((t = (r = b()) == null ? void 0 : r.lang) == null ? void 0 : t.locale) ?? ((a = (n = (e = b()) == null ? void 0 : e.config) == null ? void 0 : n.get) == null ? void 0 : a.call(n, "user.language_code"));
+    if (typeof o == "string" && o) return o.slice(0, 2);
   } catch {
   }
   return (document.documentElement.lang || "ar").slice(0, 2);
-}, L = () => R() === "en", o = (r, t) => L() ? t : r, l = (r, t = "") => {
+}, L = () => F() === "en", i = (r, t) => L() ? t : r, l = (r, t = "") => {
   if (r == null) return t;
   if (typeof r == "string") {
     const e = r.trim();
@@ -27,69 +27,69 @@ const f = () => window.salla ?? window.Salla, T = async () => {
   }
   if (typeof r == "number" || typeof r == "boolean") return String(r);
   if (typeof r == "object") {
-    const e = r, i = e[R()] ?? e.ar ?? e.en ?? Object.values(e).find((a) => typeof a == "string" && a);
-    return typeof i == "string" && i.trim() ? i : t;
+    const e = r, n = e[F()] ?? e.ar ?? e.en ?? Object.values(e).find((a) => typeof a == "string" && a);
+    return typeof n == "string" && n.trim() ? n : t;
   }
   return t;
 }, x = (r, t = "") => {
-  const e = Array.isArray(r) ? r[0] : r, i = typeof e == "object" && e ? e.value : e;
-  return i == null || i === "" ? t : String(i);
+  const e = Array.isArray(r) ? r[0] : r, n = typeof e == "object" && e ? e.value : e;
+  return n == null || n === "" ? t : String(n);
 }, h = (r, t = 0) => {
   const e = Number(r);
   return r === "" || r == null || !Number.isFinite(e) ? t : e;
 }, u = (r, t = !1) => r == null || r === "" ? t : r === !0 || r === "true" || r === 1 || r === "1", G = (r) => {
   var t, e;
   try {
-    const i = (e = (t = f()) == null ? void 0 : t.money) == null ? void 0 : e.call(t, r);
-    if (i) return String(i);
+    const n = (e = (t = b()) == null ? void 0 : t.money) == null ? void 0 : e.call(t, r);
+    if (n) return String(n);
   } catch {
   }
-  return `${Math.round(r * 100) / 100} ${o("ر.س", "SAR")}`;
+  return `${Math.round(r * 100) / 100} ${i("ر.س", "SAR")}`;
 };
-async function M(r, t = 1, e) {
-  var i, a, n;
+async function W(r, t = 1, e) {
+  var n, a, o;
   await T();
   try {
-    return await ((n = (a = (i = f()) == null ? void 0 : i.cart) == null ? void 0 : a.addItem) == null ? void 0 : n.call(a, e ? { id: r, quantity: t, notes: e } : { id: r, quantity: t })), !0;
+    return await ((o = (a = (n = b()) == null ? void 0 : n.cart) == null ? void 0 : a.addItem) == null ? void 0 : o.call(a, e ? { id: r, quantity: t, notes: e } : { id: r, quantity: t })), !0;
   } catch {
     return !1;
   }
 }
-function W(r, t = !0) {
-  var e, i, a;
+function M(r, t = !0) {
+  var e, n, a;
   try {
-    (a = t ? (e = f()) == null ? void 0 : e.success : (i = f()) == null ? void 0 : i.error) == null || a(r);
+    (a = t ? (e = b()) == null ? void 0 : e.success : (n = b()) == null ? void 0 : n.error) == null || a(r);
   } catch {
   }
 }
-const q = (r, t) => {
-  var e, i, a;
+const U = (r, t) => {
+  var e, n, a;
   try {
-    (a = (i = (e = f()) == null ? void 0 : e.event) == null ? void 0 : i.on) == null || a.call(i, r, t);
+    (a = (n = (e = b()) == null ? void 0 : e.event) == null ? void 0 : n.on) == null || a.call(n, r, t);
   } catch {
   }
-}, k = "tw_smart_mem_v1", I = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
+}, $ = "tw_smart_mem_v1", I = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
 function B() {
   try {
-    return { ...I(), ...JSON.parse(localStorage.getItem(k) || "{}") };
+    return { ...I(), ...JSON.parse(localStorage.getItem($) || "{}") };
   } catch {
     return I();
   }
 }
-function H(r) {
+function q(r) {
   try {
-    localStorage.setItem(k, JSON.stringify(r));
+    localStorage.setItem($, JSON.stringify(r));
   } catch {
   }
 }
 function C(r) {
   const t = B();
-  return r(t), H(t), t;
+  return r(t), q(t), t;
 }
-function U() {
+function H() {
   let r = !1;
   try {
-    r = !sessionStorage.getItem(k), sessionStorage.setItem(k, "1");
+    r = !sessionStorage.getItem($), sessionStorage.setItem($, "1");
   } catch {
   }
   return r ? C((t) => {
@@ -99,17 +99,17 @@ function U() {
 const _ = (r, t = 1) => C((e) => {
   e.seen[r.id] = (e.seen[r.id] || 0) + t, e.prices = [...e.prices.slice(-29), r.price], r.category && (e.tags[r.category] = (e.tags[r.category] || 0) + t);
 });
-let N = !1;
+let E = !1;
 function J() {
-  N || (N = !0, q("cart::item.added", (r) => {
+  E || (E = !0, U("cart::item.added", (r) => {
     var e;
     const t = Number(((e = r == null ? void 0 : r.data) == null ? void 0 : e.product_id) ?? 0);
-    t && C((i) => {
-      i.carted.includes(t) || (i.carted = [...i.carted.slice(-40), t]);
+    t && C((n) => {
+      n.carted.includes(t) || (n.carted = [...n.carted.slice(-40), t]);
     });
   }));
 }
-const D = () => {
+const P = () => {
   const r = innerWidth, t = navigator.userAgent;
   return /iPad|Tablet/i.test(t) || r >= 700 && r < 1024 && "ontouchstart" in window ? "tablet" : /Mobi|Android|iPhone/i.test(t) || r < 700 ? "mobile" : "desktop";
 }, Y = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "other", K = () => {
@@ -122,25 +122,25 @@ const D = () => {
     return !0;
   }
 };
-var V = Object.defineProperty, Q = (r, t, e, i) => {
-  for (var a = void 0, n = r.length - 1, c; n >= 0; n--)
-    (c = r[n]) && (a = c(t, e, a) || a);
+var V = Object.defineProperty, Q = (r, t, e, n) => {
+  for (var a = void 0, o = r.length - 1, c; o >= 0; o--)
+    (c = r[o]) && (a = c(t, e, a) || a);
   return a && V(t, e, a), a;
 };
-const Z = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, F = /* @__PURE__ */ new Set();
+const Z = { tajawal: "Tajawal", cairo: "Cairo", almarai: "Almarai", plex: "IBM Plex Sans Arabic", messiri: "El Messiri", readex: "Readex Pro", kufi: "Noto Kufi Arabic", amiri: "Amiri", rubik: "Rubik" }, N = /* @__PURE__ */ new Set();
 function tt(r) {
   const t = Z[r];
-  if (!t || F.has(t)) return t;
-  F.add(t);
+  if (!t || N.has(t)) return t;
+  N.add(t);
   const e = document.createElement("link");
   return e.rel = "stylesheet", e.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(t)}:wght@400;500;700;800&display=swap`, document.head.appendChild(e), t;
 }
-const et = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, rt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], S = class S extends P {
+const et = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, rt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], S = class S extends j {
   get c() {
     return this.config ?? {};
   }
   connectedCallback() {
-    super.connectedCallback(), J(), U();
+    super.connectedCallback(), J(), H();
   }
   firstUpdated() {
     if (!("IntersectionObserver" in window)) {
@@ -149,27 +149,25 @@ const et = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     }
     this.io = new IntersectionObserver((t) => {
       var e;
-      t.some((i) => i.isIntersecting) && (this.setAttribute("in", ""), (e = this.io) == null || e.disconnect());
+      t.some((n) => n.isIntersecting) && (this.setAttribute("in", ""), (e = this.io) == null || e.disconnect());
     }, { threshold: 0.12 }), this.io.observe(this);
   }
   disconnectedCallback() {
     var t;
     super.disconnectedCallback(), (t = this.io) == null || t.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const t = this.c, e = Date.now(), i = Date.parse(String(t.s_from || "")), a = Date.parse(String(t.s_to || ""));
-    if (Number.isFinite(i) && e < i || Number.isFinite(a) && e > a) return !0;
-    const n = D();
-    return !!(u(t.s_hide_mobile) && n === "mobile" || u(t.s_hide_desktop) && n !== "mobile");
+    const t = this.c, e = P();
+    return !!(u(t.s_hide_mobile) && e === "mobile" || u(t.s_hide_desktop) && e !== "mobile");
   }
   vars(t = "") {
-    const e = this.c, i = [], a = (c, p) => {
-      p !== "" && p != null && i.push(`${c}:${p}`);
+    const e = this.c, n = [], a = (c, d) => {
+      d !== "" && d != null && n.push(`${c}:${d}`);
     };
-    a("--a", e.s_accent || ""), a("--a2", e.s_accent2 || ""), a("--bgc", e.s_bg || ""), a("--fgc", e.s_text || ""), a("--cardc", e.s_card || ""), a("--r", `${h(e.s_radius, 22)}px`), a("--gap", `${h(e.s_gap, 18)}px`), a("--ts", `${h(e.s_title_size, 38)}px`), a("--fs", `${h(e.s_text_size, 16)}px`), a("--pt", `${h(e.s_pad_top, 56)}px`), a("--pb", `${h(e.s_pad_bottom, 56)}px`), a("--maxw", et[x(e.s_width, "normal")] ?? "1240px"), a("--sh", rt[Math.max(0, Math.min(5, h(e.s_shadow, 2)))]), a("--ms", `${h(e.s_anim_ms, 700)}ms`), a("--ov", String(h(e.s_overlay, 45) / 100)), e.s_bg_image && a("--bgimg", `url("${String(e.s_bg_image)}")`);
-    const n = tt(x(e.s_font, "inherit"));
-    return n && a("font-family", `'${n}', inherit`), i.join(";") + (t ? ";" + t : "");
+    u(e.s_custom_colors) && (a("--a", e.s_accent || ""), a("--a2", e.s_accent2 || ""), a("--bgc", e.s_bg || ""), a("--fgc", e.s_text || ""), a("--cardc", e.s_card || "")), a("--r", `${h(e.s_radius, 22)}px`), a("--gap", `${h(e.s_gap, 18)}px`), a("--ts", `${h(e.s_title_size, 38)}px`), a("--fs", `${h(e.s_text_size, 16)}px`), a("--pt", `${h(e.s_pad_top, 56)}px`), a("--pb", `${h(e.s_pad_bottom, 56)}px`), a("--maxw", et[x(e.s_width, "normal")] ?? "1240px"), a("--sh", rt[Math.max(0, Math.min(5, h(e.s_shadow, 2)))]), a("--ms", `${h(e.s_anim_ms, 700)}ms`), a("--ov", String(h(e.s_overlay, 45) / 100)), e.s_bg_image && a("--bgimg", `url("${String(e.s_bg_image)}")`);
+    const o = tt(x(e.s_font, "inherit"));
+    return o && a("font-family", `'${o}', inherit`), n.join(";") + (t ? ";" + t : "");
   }
   cls() {
     const t = this.c;
@@ -186,34 +184,34 @@ const et = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     ].join(" ");
   }
   /** Section shell with the optional eyebrow, title and subtitle the merchant set (defaults are smart, in both languages). */
-  shell(t, e = {}, i = "", a = "", n = !0) {
+  shell(t, e = {}, n = "", a = "", o = !0) {
     if (this.hiddenNow()) return A;
-    const c = this.c, p = l(c.eyebrow, e.eyebrow ?? ""), m = l(c.title, e.title ?? ""), d = l(c.subtitle, e.sub ?? ""), b = n && u(c.s_show_head, !0) && (p || m || d);
-    return s`<section class="${this.cls()} ${i}" style=${this.vars(a)} id=${String(c.s_anchor || "") || A}>
-      <div class="wrap">${b ? s`<header class="head">${p ? s`<span class="eyebrow">${p}</span>` : ""}${m ? s`<h2 class="title">${m}</h2>` : ""}${d ? s`<p class="sub">${d}</p>` : ""}</header>` : ""}
+    const c = this.c, d = l(c.eyebrow, e.eyebrow ?? ""), m = l(c.title, e.title ?? ""), g = l(c.subtitle, e.sub ?? ""), f = o && u(c.s_show_head, !0) && (d || m || g);
+    return s`<section class="${this.cls()} ${n}" style=${this.vars(a)} id=${String(c.s_anchor || "") || A}>
+      <div class="wrap">${f ? s`<header class="head">${d ? s`<span class="eyebrow">${d}</span>` : ""}${m ? s`<h2 class="title">${m}</h2>` : ""}${g ? s`<p class="sub">${g}</p>` : ""}</header>` : ""}
       ${t}</div></section>`;
   }
   /** Setup hints for the merchant, shown only inside Salla's theme editor preview, never to shoppers. */
   hints(t) {
     const e = t.filter(Boolean);
-    return !e.length || !X() || !u(this.c.s_hints, !0) ? "" : s`<aside class="hints" role="note"><b>💡 ${o("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${e.map((i) => s`<li>${i}</li>`)}</ul></aside>`;
+    return !e.length || !X() || !u(this.c.s_hints, !0) ? "" : s`<aside class="hints" role="note"><b>💡 ${i("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${e.map((n) => s`<li>${n}</li>`)}</ul></aside>`;
   }
   card(t, e = {}) {
-    var i;
+    var n;
     return s`<article class="pc ${t.available ? "" : "oos"}">
-      <a class="ph" href=${t.url} @click=${() => _(t)}><img src=${t.image} alt=${t.name} loading="lazy" />${(i = e.badges) != null && i.length ? s`<span class="badges">${e.badges}</span>` : ""}</a>
+      <a class="ph" href=${t.url} @click=${() => _(t)}><img src=${t.image} alt=${t.name} loading="lazy" />${(n = e.badges) != null && n.length ? s`<span class="badges">${e.badges}</span>` : ""}</a>
       <div class="pb"><a class="pn" href=${t.url} @click=${() => _(t)}>${t.name}</a>
         <div class="pr"><b>${G(t.price)}</b>${t.regular > t.price ? s`<s>${G(t.regular)}</s>` : ""}</div>
         ${e.rating !== !1 && t.rating > 0 ? s`<div class="rt">★ ${t.rating.toFixed(1)}${t.ratingCount ? s` <small>(${t.ratingCount})</small>` : ""}</div>` : ""}
         ${e.extra ?? ""}
-        ${e.quick !== !1 ? s`<button class="btn sm" ?disabled=${!t.available} @click=${() => this.add(t)}>${t.available ? o("أضف للسلة", "Add to cart") : o("نفدت الكمية", "Sold out")}</button>` : ""}
+        ${e.quick !== !1 ? s`<button class="btn sm" ?disabled=${!t.available} @click=${() => this.add(t)}>${t.available ? i("أضف للسلة", "Add to cart") : i("نفدت الكمية", "Sold out")}</button>` : ""}
       </div></article>`;
   }
-  async add(t, e = 1, i) {
-    _(t, 3), await M(t.id, e, i) ? W(o("تمت الإضافة للسلة", "Added to cart")) : location.href = t.url;
+  async add(t, e = 1, n) {
+    _(t, 3), await W(t.id, e, n) ? M(i("تمت الإضافة للسلة", "Added to cart")) : location.href = t.url;
   }
 };
-S.base = E`
+S.base = R`
   :host { display: block; font-family: inherit; direction: inherit;
     --A: var(--a, var(--color-primary, #b88a44)); --A2: var(--a2, color-mix(in srgb, var(--A) 55%, #000)); --BG: var(--bgc, transparent); --FG: var(--fgc, inherit); --CARD: var(--cardc, #fff); --LINE: color-mix(in srgb, currentColor 14%, transparent); }
   :host([hidden]) { display: none; }
@@ -229,6 +227,8 @@ S.base = E`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -285,11 +285,11 @@ S.base = E`
   `;
 let y = S;
 Q([
-  j({ type: Object })
+  O({ type: Object })
 ], y.prototype, "config");
-var at = Object.defineProperty, it = (r, t, e, i) => {
-  for (var a = void 0, n = r.length - 1, c; n >= 0; n--)
-    (c = r[n]) && (a = c(t, e, a) || a);
+var at = Object.defineProperty, nt = (r, t, e, n) => {
+  for (var a = void 0, o = r.length - 1, c; o >= 0; o--)
+    (c = r[o]) && (a = c(t, e, a) || a);
   return a && at(t, e, a), a;
 };
 const z = class z extends y {
@@ -297,23 +297,23 @@ const z = class z extends y {
     super(...arguments), this.copied = !1;
   }
   render() {
-    const t = this.c, e = D(), i = Y(), a = K(), n = location.href.split("#")[0], c = String(t.ios_url || ""), p = String(t.android_url || ""), m = String(t.whatsapp || "").replace(/\D/g, "");
-    let d = "💬", b = "", v = "";
-    const g = [];
-    return e !== "desktop" && i === "ios" && c ? (d = "", b = l(t.ios_title, o("تطبيقنا على الآيفون", "Our iPhone app")), v = l(t.ios_text, o("تجربة أسرع وتنبيهات بالعروض", "Faster, with offer alerts")), g.push(s`<a class="btn" href=${c}>${o("حمّل من App Store", "Get it on the App Store")}</a>`)) : e !== "desktop" && i === "android" && p ? (d = "🤖", b = l(t.android_title, o("تطبيقنا على أندرويد", "Our Android app")), v = l(t.android_text, o("تجربة أسرع وتنبيهات بالعروض", "Faster, with offer alerts")), g.push(s`<a class="btn" href=${p}>${o("حمّل من Google Play", "Get it on Google Play")}</a>`)) : e !== "desktop" ? (d = "💬", b = l(t.mobile_title, o("محتار؟ كلّمنا بضغطة", "Need help? One tap away")), v = l(t.mobile_text, o("نرد عليك واتساب ونساعدك تختار", "We reply on WhatsApp and help you choose")), m && g.push(s`<a class="btn" href=${`https://wa.me/${m}?text=${encodeURIComponent(l(t.wa_message, o("السلام عليكم، عندي استفسار", "Hello, I have a question")))}`}>${o("واتساب", "WhatsApp")}</a>`), t.phone && g.push(s`<a class="btn ghost" href=${`tel:${t.phone}`}>${o("اتصال", "Call")}</a>`)) : (d = "📲", b = l(t.desktop_title, o("كمّل التسوق من جوالك", "Continue on your phone")), v = l(t.desktop_text, o("أرسل رابط الصفحة لجوالك وكمّل من وين ما كنت", "Send this page to your phone and continue anywhere")), g.push(s`<a class="btn" target="_blank" rel="noopener" href=${`https://wa.me/?text=${encodeURIComponent(n)}`}>${o("أرسله لي واتساب", "Send via WhatsApp")}</a>`), g.push(s`<button class="btn ghost" @click=${() => {
+    const t = this.c, e = P(), n = Y(), a = K(), o = location.href.split("#")[0], c = String(t.ios_url || ""), d = String(t.android_url || ""), m = String(t.whatsapp || "").replace(/\D/g, "");
+    let g = "💬", f = "", v = "";
+    const p = [];
+    return e !== "desktop" && n === "ios" && c ? (g = "", f = l(t.ios_title, i("تطبيقنا على الآيفون", "Our iPhone app")), v = l(t.ios_text, i("تجربة أسرع وتنبيهات بالعروض", "Faster, with offer alerts")), p.push(s`<a class="btn" href=${c}>${i("حمّل من App Store", "Get it on the App Store")}</a>`)) : e !== "desktop" && n === "android" && d ? (g = "🤖", f = l(t.android_title, i("تطبيقنا على أندرويد", "Our Android app")), v = l(t.android_text, i("تجربة أسرع وتنبيهات بالعروض", "Faster, with offer alerts")), p.push(s`<a class="btn" href=${d}>${i("حمّل من Google Play", "Get it on Google Play")}</a>`)) : e !== "desktop" ? (g = "💬", f = l(t.mobile_title, i("محتار؟ كلّمنا بضغطة", "Need help? One tap away")), v = l(t.mobile_text, i("نرد عليك واتساب ونساعدك تختار", "We reply on WhatsApp and help you choose")), m && p.push(s`<a class="btn" href=${`https://wa.me/${m}?text=${encodeURIComponent(l(t.wa_message, i("السلام عليكم، عندي استفسار", "Hello, I have a question")))}`}>${i("واتساب", "WhatsApp")}</a>`), t.phone && p.push(s`<a class="btn ghost" href=${`tel:${t.phone}`}>${i("اتصال", "Call")}</a>`), p.length || (f = i("شارك المتجر مع أحبابك", "Share the store with friends"), v = i("أرسل الرابط بضغطة واحدة", "Send the link in one tap"), g = "📤", p.push(s`<a class="btn" target="_blank" rel="noopener" href=${`https://wa.me/?text=${encodeURIComponent(o)}`}>${i("شاركه واتساب", "Share on WhatsApp")}</a>`))) : (g = "📲", f = l(t.desktop_title, i("كمّل التسوق من جوالك", "Continue on your phone")), v = l(t.desktop_text, i("أرسل رابط الصفحة لجوالك وكمّل من وين ما كنت", "Send this page to your phone and continue anywhere")), p.push(s`<a class="btn" target="_blank" rel="noopener" href=${`https://wa.me/?text=${encodeURIComponent(o)}`}>${i("أرسله لي واتساب", "Send via WhatsApp")}</a>`), p.push(s`<button class="btn ghost" @click=${() => {
       var w;
-      (w = navigator.clipboard) == null || w.writeText(n), this.copied = !0;
-    }}>${this.copied ? o("تم النسخ ✓", "Copied ✓") : o("انسخ الرابط", "Copy link")}</button>`)), !g.length && !(a && u(t.inapp_tip, !0)) ? A : this.shell(s`<div class="panel">
-      ${g.length ? s`<div class="row"><div class="ic">${d}</div><div><h3>${b}</h3><p>${v}</p></div><div class="acts">${g}</div></div>` : ""}
-      ${a && u(t.inapp_tip, !0) ? s`<div class="inapp"><span>⚡ ${l(t.inapp_text, o(`تتصفح من داخل ${a}؟ افتح الصفحة في المتصفح لدفع أسرع بـ Apple Pay ومدى`, `Browsing inside ${a}? Open in your browser for faster Apple Pay checkout`))}</span>
+      (w = navigator.clipboard) == null || w.writeText(o), this.copied = !0;
+    }}>${this.copied ? i("تم النسخ ✓", "Copied ✓") : i("انسخ الرابط", "Copy link")}</button>`)), !p.length && !(a && u(t.inapp_tip, !0)) ? A : this.shell(s`<div class="panel">
+      ${p.length ? s`<div class="row"><div class="ic">${g}</div><div><h3>${f}</h3><p>${v}</p></div><div class="acts">${p}</div></div>` : ""}
+      ${a && u(t.inapp_tip, !0) ? s`<div class="inapp"><span>⚡ ${l(t.inapp_text, i(`تتصفح من داخل ${a}؟ افتح الصفحة في المتصفح لدفع أسرع بـ Apple Pay ومدى`, `Browsing inside ${a}? Open in your browser for faster Apple Pay checkout`))}</span>
         <button class="btn sm" @click=${() => {
       var w;
-      (w = navigator.clipboard) == null || w.writeText(n), this.copied = !0;
-    }}>${this.copied ? o("تم ✓", "Done ✓") : o("انسخ الرابط", "Copy link")}</button></div>` : ""}
+      (w = navigator.clipboard) == null || w.writeText(o), this.copied = !0;
+    }}>${this.copied ? i("تم ✓", "Done ✓") : i("انسخ الرابط", "Copy link")}</button></div>` : ""}
     </div>`, { title: "" });
   }
 };
-z.styles = [y.base, E`
+z.styles = [y.base, R`
     .row { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; }
     @media (max-width: 760px) { .row { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
     .ic { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; font-size: 30px; background: color-mix(in srgb, var(--A) 15%, transparent); }
@@ -321,11 +321,11 @@ z.styles = [y.base, E`
     .acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .inapp { margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: #fff7e6; color: #6b4a00; font-size: 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   `];
-let $ = z;
-it([
-  O()
-], $.prototype, "copied");
-typeof $ < "u" && $.registerSallaComponent("salla-baseera-device");
+let k = z;
+nt([
+  D()
+], k.prototype, "copied");
+typeof k < "u" && k.registerSallaComponent("salla-baseera-device");
 export {
-  $ as default
+  k as default
 };
