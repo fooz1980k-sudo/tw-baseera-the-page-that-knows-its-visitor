@@ -58,7 +58,7 @@ life = dict(title="بصيرة · رحلة الزائر", icon="sicon-user-circle
     T(f"{k}_coupon", f"{n} · كود خصم (اختياري)", ml=False, mx=30, ph="WELCOME10"), T(f"{k}_button", f"{n} · نص الزر", LDEF[k][3], mx=30), URL(f"{k}_link", f"{n} · الرابط", LDEF[k][4])] for k, n in STG], []) + [
     NUM("loyal_after", "🧠 يصبح «زائراً دائماً» بعد (زيارات)", 4, 2, 20), SW("cart_stage", "🧠 قدّم رسالة السلة إذا فيها منتجات", True),
     RADIO("preview_stage", "معاينة مرحلة داخل المحرر فقط", [("auto", "تلقائي")] + STG), SW("show_products", "إظهار صور المنتجات (السلة/ما شاهده/الأكثر مبيعاً)", True)] + SRC("best_selling", 5, 8)[:2] + DESIGN(theme="ivory"))
-dev = dict(title="بصيرة · دعوة حسب الجهاز", icon="sicon-mobile", name="baseera-device", fields=[
+dev = dict(title="بصيرة · دعوة حسب الجهاز", icon="sicon-iphone", name="baseera-device", fields=[
     URL("ios_url", "رابط تطبيق App Store (اختياري)"), T("ios_title", "عنوان الآيفون", "تطبيقنا على الآيفون", mx=60), TA("ios_text", "نص الآيفون", "تجربة أسرع وتنبيهات بالعروض", mx=160),
     URL("android_url", "رابط تطبيق Google Play (اختياري)"), T("android_title", "عنوان أندرويد", "تطبيقنا على أندرويد", mx=60), TA("android_text", "نص أندرويد", "تجربة أسرع وتنبيهات بالعروض", mx=160),
     T("whatsapp", "رقم واتساب (مثال 9665xxxxxxxx)", ml=False, mx=20, ph="9665xxxxxxxx"), T("wa_message", "رسالة واتساب الجاهزة", "السلام عليكم، عندي استفسار", mx=120), T("phone", "رقم الاتصال (اختياري)", ml=False, mx=20, ph="9200xxxxx"),
